@@ -3,6 +3,7 @@ export const STORAGE_KEYS = {
   PARTICULES: "particules",
   TIME_SIMULATION: "timeSimulation",
   THEME: "theme",
+  VECTORS: "vectorVisibility",
 } as const;
 
 type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

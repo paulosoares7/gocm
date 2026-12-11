@@ -9,8 +9,10 @@ import { ThemeToggle } from "../ThemeToggle";
 import {
   IconAddParticle,
   IconCenterOfMassChart,
+  IconEnergyChart,
   IconMotionChart,
   IconParticleList,
+  IconPhaseChart,
   IconProgressChart,
   IconProps,
   IconReport,
@@ -22,6 +24,8 @@ const ROUTES: { to: string; label: string; Icon: ComponentType<IconProps> }[] = 
   { to: "/", label: "Centro de massa", Icon: IconCenterOfMassChart },
   { to: "/secondChart", label: "Movimento", Icon: IconMotionChart },
   { to: "/progress", label: "Progresso", Icon: IconProgressChart },
+  { to: "/phase", label: "Espaço de fase", Icon: IconPhaseChart },
+  { to: "/energy", label: "Energia", Icon: IconEnergyChart },
 ];
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>

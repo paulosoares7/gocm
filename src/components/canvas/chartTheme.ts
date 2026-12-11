@@ -1,6 +1,7 @@
 // Tema e fabricas de opcoes dos graficos (Chart.js v4).
 import type { ChartOptions, ChartType } from "chart.js";
 import { CHART_ANIMATION, chartColors } from "../../styles/chartTokens";
+import type { Bounds } from "../../utils/isometric";
 
 type ChartColors = ReturnType<typeof chartColors>;
 
@@ -66,6 +67,8 @@ interface ChartOptionsConfig {
   yTitle: string;
   legend?: ReturnType<typeof pointLegend>; // omitida: legenda oculta
   tooltip?: boolean; // padrao: habilitado
+  indexHover?: boolean; // tooltip/hover por instante (graficos temporais)
+  stacked?: boolean; // series empilhadas no eixo y
 }
 
 // Opcoes tipadas pelo tipo de grafico (bar, line, bubble, scatter).
@@ -75,6 +78,8 @@ export function createChartOptions<T extends ChartType>({
   yTitle,
   legend,
   tooltip = true,
+  indexHover = false,
+  stacked = false,
 }: ChartOptionsConfig): ChartOptions<T> {
   const options: ChartOptions = {
     responsive: true,
@@ -85,8 +90,11 @@ export function createChartOptions<T extends ChartType>({
     },
     scales: {
       x: buildAxis(xTitle, colors),
-      y: buildAxis(yTitle, colors),
+      y: { ...buildAxis(yTitle, colors), stacked },
     },
+    interaction: indexHover
+      ? { mode: "index", intersect: false }
+      : { mode: "nearest", intersect: true },
     layout: {
       padding: 2,
     },
@@ -96,4 +104,20 @@ export function createChartOptions<T extends ChartType>({
     },
   };
   return options as ChartOptions<T>;
+}
+
+// Fixa os limites dos eixos x e y (escala isometrica dos graficos espaciais).
+export function withAxisBounds<T extends ChartType>(
+  options: ChartOptions<T>,
+  b: Bounds
+): ChartOptions<T> {
+  const scales = (options?.scales ?? {}) as Record<string, object>;
+  return {
+    ...options,
+    scales: {
+      ...scales,
+      x: { ...scales.x, min: b.xMin, max: b.xMax },
+      y: { ...scales.y, min: b.yMin, max: b.yMax },
+    },
+  } as ChartOptions<T>;
 }

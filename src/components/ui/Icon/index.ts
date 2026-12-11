@@ -11,11 +11,13 @@ import {
   ListTree,
   Monitor,
   Moon,
+  Orbit,
   Pencil,
   Sun,
   Timer,
   Trash2,
   X,
+  Zap,
 } from "lucide-react";
 import type { LucideIcon, LucideProps } from "lucide-react";
 
@@ -50,6 +52,8 @@ export const IconSimulationTime = semanticIcon(Timer, "IconSimulationTime");
 export const IconCenterOfMassChart = semanticIcon(ChartScatter, "IconCenterOfMassChart");
 export const IconMotionChart = semanticIcon(ChartSpline, "IconMotionChart");
 export const IconProgressChart = semanticIcon(ChartColumn, "IconProgressChart");
+export const IconPhaseChart = semanticIcon(Orbit, "IconPhaseChart");
+export const IconEnergyChart = semanticIcon(Zap, "IconEnergyChart");
 
 // Tema
 export const IconThemeLight = semanticIcon(Sun, "IconThemeLight");

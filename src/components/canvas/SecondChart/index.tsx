@@ -1,16 +1,28 @@
+import { useMemo } from "react";
 import { Scatter } from "react-chartjs-2";
 import { useChartOptions } from "../../../hooks/useChartOptions";
+import { useIsometricScale } from "../../../hooks/useIsometricScale";
 import { useSecondChartData } from "../../../hooks/useSecondChartData";
+import { ChartFrame } from "../../../styles/chartLayout";
 import { ChartPanel } from "../../ui/ChartPanel";
+import { withAxisBounds } from "../chartTheme";
 
 export function SecondChart() {
-  const { secondChartData } = useSecondChartData();
-
+  const { secondChartData, points } = useSecondChartData();
   const { secondChartOptions } = useChartOptions();
+  const { containerRef, bounds, measurePlugin } = useIsometricScale<"scatter">(points);
+
+  const options = useMemo(
+    () => withAxisBounds(secondChartOptions, bounds),
+    [secondChartOptions, bounds]
+  );
+  const plugins = useMemo(() => [measurePlugin], [measurePlugin]);
 
   return (
     <ChartPanel title="Movimento do CM">
-      <Scatter data={secondChartData} options={secondChartOptions} />
+      <ChartFrame ref={containerRef}>
+        <Scatter data={secondChartData} options={options} plugins={plugins} />
+      </ChartFrame>
     </ChartPanel>
   );
 }

@@ -20,3 +20,9 @@ export function decompose(magnitude: number, degrees: number): Vector2 {
 export function magnitude(x: number, y: number): number {
   return Math.sqrt(x * x + y * y);
 }
+
+// Angulo do vetor em relacao ao eixo +x, em graus no intervalo [0, 360).
+export function angleDeg(x: number, y: number): number {
+  const degrees = (Math.atan2(y, x) * 180) / Math.PI;
+  return degrees < 0 ? degrees + 360 : degrees;
+}
