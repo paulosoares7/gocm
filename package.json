@@ -6,6 +6,7 @@
     "@types/pdfmake": "^0.1.21",
     "@types/react-router-dom": "^5.3.3",
     "chart.js": "^4.6.3",
+    "chartjs-plugin-zoom": "^2.2.0",
     "lucide-react": "^1.89.0",
     "pdfmake": "^0.2.5",
     "polished": "^4.2.0",

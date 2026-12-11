@@ -1,6 +1,7 @@
 // Mixins reutilizaveis (styled-components) para paineis, botoes, sliders e entrada.
 import { css, keyframes } from "styled-components";
 import { cssVar, motion, radii } from "./theme";
+import { TOUCH_TARGET } from "./breakpoints";
 
 /* ---------- Animacoes ---------- */
 
@@ -146,27 +147,39 @@ export const inputField = css`
   }
 `;
 
+// Slider com area de toque de 44px; trilho fino desenhado nos pseudo-elementos.
 export const rangeSlider = css`
   -webkit-appearance: none;
   appearance: none;
-  height: 0.3125rem;
-  border-radius: ${radii.full};
-  background: ${cssVar.border};
+  height: ${TOUCH_TARGET};
+  background: transparent;
   outline: none;
   cursor: pointer;
+  touch-action: pan-y;
 
+  &::-webkit-slider-runnable-track {
+    height: 0.3125rem;
+    border-radius: ${radii.full};
+    background: ${cssVar.border};
+  }
+  &::-moz-range-track {
+    height: 0.3125rem;
+    border-radius: ${radii.full};
+    background: ${cssVar.border};
+  }
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 1rem;
-    height: 1rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: -0.53125rem; /* centraliza no trilho de 0.3125rem */
     border-radius: 50%;
     background: ${cssVar.primary};
     border: 2px solid ${cssVar.surface};
     transition: ${motion.transition};
   }
   &::-moz-range-thumb {
-    width: 1rem;
-    height: 1rem;
+    width: 1.375rem;
+    height: 1.375rem;
     border-radius: 50%;
     background: ${cssVar.primary};
     border: 2px solid ${cssVar.surface};

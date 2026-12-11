@@ -2,6 +2,7 @@ import { createGlobalStyle } from "styled-components";
 import { motion, palettes, paletteToCssVars } from "./theme";
 import { enterAnimation, panel } from "./mixins";
 import { utilityClasses } from "./utilities";
+import { below } from "./breakpoints";
 
 export const GlobalStyle = createGlobalStyle`
   /* Claro e o tema padrao; o escuro e ativado por data-theme (ThemeContext). */
@@ -25,9 +26,9 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   html {
-    @media (max-width: 1080px) {
+    ${below.lg`
       font-size: 87.5%;
-    }
+    `}
   }
 
   body {
@@ -35,8 +36,7 @@ export const GlobalStyle = createGlobalStyle`
     color: var(--color-text-primary);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
-    max-width: 1920px;
-    margin: 0 auto;
+    overflow: hidden; /* a rolagem acontece dentro das areas do layout em grid */
     transition: background-color ${motion.duration} ${motion.easing},
       color ${motion.duration} ${motion.easing};
   }
@@ -77,6 +77,11 @@ export const GlobalStyle = createGlobalStyle`
     background: var(--color-text-secondary);
   }
 
+  /* Graficos: gestos de toque (pinca) tratados pelo chartjs-plugin-zoom. */
+  canvas {
+    touch-action: none;
+  }
+
   input[type=number]::-webkit-inner-spin-button,
   input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -89,65 +94,28 @@ export const GlobalStyle = createGlobalStyle`
     background: var(--color-overlay);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    max-width: 1920px;
-    max-height: 768px;
-    margin: 0 auto;
-
     position: fixed;
     inset: 0;
+    z-index: 60;
+    padding: 1rem;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
-    @media (max-width: 768px) {
-      max-height: 1024px;
-    }
   }
 
   .react-modal-content {
     ${panel}
     ${enterAnimation}
-    width: 27rem;
-    max-width: 576px;
+    width: min(27rem, 100%);
+    max-height: 100%;
+    overflow-y: auto;
     padding: 2rem;
     position: relative;
     outline: none;
 
-    @media (max-width: 768px) {
-      margin-bottom: 25%;
-    }
-    @media (max-width: 375px) {
-      width: 25rem;
-      text-align: center;
-      margin-bottom: 25%;
+    ${below.sm`
       padding: 1.125rem;
-    }
-  }
-
-  /* Modificador do overlay base: painel lateral alinhado a esquerda */
-  .react-modal-overlay--aside {
-    justify-content: left;
-  }
-  .react-modal-content-aside {
-    ${enterAnimation}
-    width: 16rem;
-    height: calc(100vh - 3.5rem);
-    max-height: 768px;
-    padding: 0;
-    position: relative;
-    top: 28px;
-    bottom: 0;
-    outline: none;
-
-    @media (max-width: 768px) {
-      height: calc(100vh - 42px);
-      max-height: 1024px;
-    }
-    @media (max-width: 375px) {
-      height: 100%;
-      width: 100%;
-      top: 0;
-    }
+    `}
   }
 `;

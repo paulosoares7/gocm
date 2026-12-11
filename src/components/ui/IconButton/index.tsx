@@ -1,16 +1,19 @@
 import styled, { css } from "styled-components";
 import { focusRing, interactive } from "../../../styles/mixins";
 import { cssVar } from "../../../styles/theme";
+import { TOUCH_TARGET } from "../../../styles/breakpoints";
 
 type IconButtonVariant = "ghost" | "outlined" | "danger";
 
-// Botao de icone (fechar, menu, acoes). Cores vindas dos tokens em src/styles/theme.ts.
+// Botao de icone (fechar, menu, acoes), com area minima de toque de 44x44px. Cores vindas dos tokens em src/styles/theme.ts.
 export const IconButton = styled.button.attrs({ type: "button" })<{
   variant?: IconButtonVariant;
 }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: ${TOUCH_TARGET}; /* alvo de toque minimo */
+  min-height: ${TOUCH_TARGET};
   background: transparent;
   padding: 0.25rem;
   border-radius: 0.5rem;

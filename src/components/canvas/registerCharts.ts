@@ -13,6 +13,7 @@ import {
   Legend,
   Filler,
 } from "chart.js";
+import zoomPlugin from "chartjs-plugin-zoom";
 
 ChartJS.register(
   CategoryScale,
@@ -23,5 +24,6 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  Filler // preenchimento de area (energia por eixo)
+  Filler, // preenchimento de area (energia por eixo)
+  zoomPlugin // zoom por pinca (toque)
 );

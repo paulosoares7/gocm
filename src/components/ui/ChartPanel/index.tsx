@@ -5,6 +5,7 @@ import {
   ChartHeader,
   ResponsiveContent,
 } from "../../../styles/chartLayout";
+import { resetZoomOnDoubleClick } from "../../canvas/zoom";
 
 interface ChartPanelProps {
   title: string;
@@ -13,6 +14,7 @@ interface ChartPanelProps {
 }
 
 // Moldura padrao de grafico: titulo (+ acoes) e area responsiva.
+// Duplo clique / toque duplo restaura o zoom por pinca.
 export function ChartPanel({ title, actions, children }: ChartPanelProps) {
   return (
     <ChartContainer>
@@ -23,7 +25,9 @@ export function ChartPanel({ title, actions, children }: ChartPanelProps) {
         {actions}
       </ChartHeader>
       <ChartContent>
-        <ResponsiveContent>{children}</ResponsiveContent>
+        <ResponsiveContent onDoubleClick={resetZoomOnDoubleClick}>
+          {children}
+        </ResponsiveContent>
       </ChartContent>
     </ChartContainer>
   );

@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { focusRing, interactive } from "../../../styles/mixins";
 import { cssVar, radii } from "../../../styles/theme";
+import { TOUCH_TARGET } from "../../../styles/breakpoints";
 
 export const Group = styled.div`
   display: inline-flex;
@@ -17,7 +18,7 @@ export const Chip = styled.button.attrs({ type: "button" })<{
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  min-height: 2rem;
+  min-height: ${TOUCH_TARGET};
   padding: 0.25rem 0.75rem;
   border-radius: ${radii.full};
   border: 1px solid ${({ $active, $color }) => ($active ? $color : cssVar.border)};

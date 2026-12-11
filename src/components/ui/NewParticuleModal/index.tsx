@@ -4,46 +4,29 @@ import { ParticulesContext } from "../../../types/Types";
 import { useNewParticuleModalActions } from "../../../hooks/useNewParticuleModalActions";
 import { ParticuleForm } from "../ParticuleForm";
 
-// Modal de particula: o mesmo formulario serve para criar e para editar.
+// Modal de criacao de particula (a edicao e feita inline no painel lateral).
 export function NewPartículeModal() {
-  const {
-    isParticuleModalOpen,
-    handleCloseNewParticuleModal,
-    isEdit,
-    editForm,
-    setEditForm,
-    handleEditOldParticule,
-  } = useContext(ParticulesContext);
+  const { isParticuleModalOpen, handleCloseNewParticuleModal } =
+    useContext(ParticulesContext);
 
-  const { createForm, setCreateForm, handleCreateNewParticule, handleCancelEdit } =
+  const { createForm, setCreateForm, handleCreateNewParticule } =
     useNewParticuleModalActions();
-
-  const formProps = isEdit
-    ? {
-        title: "Editar partícula",
-        submitLabel: "Atualizar dados",
-        values: editForm,
-        onChange: setEditForm,
-        onSubmit: handleEditOldParticule,
-        onCancel: handleCancelEdit,
-      }
-    : {
-        title: "Adicionar partícula",
-        submitLabel: "Cadastrar dados",
-        values: createForm,
-        onChange: setCreateForm,
-        onSubmit: handleCreateNewParticule,
-        onCancel: handleCloseNewParticuleModal,
-      };
 
   return (
     <Modal
       isOpen={isParticuleModalOpen}
-      onRequestClose={formProps.onCancel}
+      onRequestClose={handleCloseNewParticuleModal}
       overlayClassName="react-modal-overlay"
       className="react-modal-content"
     >
-      <ParticuleForm {...formProps} />
+      <ParticuleForm
+        title="Adicionar partícula"
+        submitLabel="Cadastrar dados"
+        values={createForm}
+        onChange={setCreateForm}
+        onSubmit={handleCreateNewParticule}
+        onCancel={handleCloseNewParticuleModal}
+      />
     </Modal>
   );
 }

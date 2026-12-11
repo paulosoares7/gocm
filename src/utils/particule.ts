@@ -1,8 +1,4 @@
-import type {
-  LoadDataToEdit,
-  Particule,
-  ParticuleInputProps,
-} from "../types/Types";
+import type { Particule, ParticuleInputProps } from "../types/Types";
 
 // Campos do formulario de particula, como digitados (texto).
 export interface ParticuleForm {
@@ -23,15 +19,15 @@ export const EMPTY_PARTICULE_FORM: ParticuleForm = {
   mass: "",
 };
 
-// Dados salvos para edicao -> campos do formulario (texto).
-export function toParticuleForm(data: LoadDataToEdit): ParticuleForm {
+// Particula -> campos do formulario (texto), usado na edicao inline.
+export function particuleToForm(p: Particule): ParticuleForm {
   return {
-    nameParticule: data.oldName,
-    positionX: `${data.oldPositionX}`,
-    positionY: `${data.oldPositionY}`,
-    degrees: `${data.oldDegrees}`,
-    force: `${data.oldForce}`,
-    mass: `${data.oldMass}`,
+    nameParticule: p.nameParticule,
+    positionX: `${p.positionX}`,
+    positionY: `${p.positionY}`,
+    degrees: `${p.degrees}`,
+    force: `${p.force}`,
+    mass: `${p.mass}`,
   };
 }
 
@@ -56,33 +52,5 @@ export function parseParticuleForm(form: ParticuleForm): ParticuleInputProps {
     degrees: Number(form.degrees),
     force: Number(form.force),
     mass: Number(form.mass),
-  };
-}
-
-// Dados salvos para edicao -> particula (usado ao cancelar a edicao).
-export function toParticule(data: LoadDataToEdit): Particule {
-  return {
-    id: data.id,
-    nameParticule: data.oldName,
-    positionX: data.oldPositionX,
-    positionY: data.oldPositionY,
-    force: data.oldForce,
-    degrees: data.oldDegrees,
-    mass: data.oldMass,
-    background: data.background,
-  };
-}
-
-// Particula -> dados salvos para edicao.
-export function fromParticule(particule?: Particule): LoadDataToEdit {
-  return {
-    id: Number(particule?.id),
-    oldName: particule?.nameParticule as string,
-    oldPositionX: Number(particule?.positionX),
-    oldPositionY: Number(particule?.positionY),
-    oldForce: Number(particule?.force),
-    oldDegrees: Number(particule?.degrees),
-    oldMass: Number(particule?.mass),
-    background: String(particule?.background),
   };
 }

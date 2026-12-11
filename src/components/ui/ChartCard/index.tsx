@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { resetZoomOnDoubleClick } from "../../canvas/zoom";
 import { Content } from "./styles";
 
 interface ChartCardProps {
@@ -6,14 +7,15 @@ interface ChartCardProps {
   children: ReactNode;
 }
 
-// Cartao de grafico com subtitulo (usado na grade da tela de Progresso).
+// Cartao de grafico com subtitulo (grades de Progresso e Energia).
+// Largura fluida e proporcao fixa; duplo toque restaura o zoom.
 export function ChartCard({ title, children }: ChartCardProps) {
   return (
-    <Content>
+    <Content onDoubleClick={resetZoomOnDoubleClick}>
       <h3>
         <i>{title}</i>
       </h3>
-      {children}
+      <div className="chartBody">{children}</div>
     </Content>
   );
 }

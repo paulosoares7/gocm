@@ -5,7 +5,8 @@ import { PRECISION } from "../engine/constants";
 import { round } from "../utils/format";
 import { saveJSON, STORAGE_KEYS } from "../utils/storage";
 
-export function useAsideModal() {
+// Dados do centro de massa e tempo de simulacao (aba "Centro de massa").
+export function useCenterOfMassPanel() {
   const { setInsertTimeSimulation } = useContext(ParticulesContext);
 
   const [timeSimulation, setTimeSimulation] = useState("");

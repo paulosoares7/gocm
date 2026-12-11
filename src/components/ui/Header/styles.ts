@@ -1,12 +1,13 @@
 import styled from "styled-components";
+import { below, media, TOUCH_TARGET } from "../../../styles/breakpoints";
 import { cssVar } from "../../../styles/theme";
 
 export const Container = styled.header`
+  grid-area: header;
   background: ${cssVar.surfaceTranslucent};
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid ${cssVar.border};
-  height: 3.5rem;
   position: relative;
   z-index: 20;
 `;
@@ -20,14 +21,14 @@ export const Divider = styled.span`
 
 export const Content = styled.div`
   max-width: 1220px;
-  height: 3.5rem;
+  min-height: 3.5rem;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 0.75rem;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
 
   img {
     max-height: 40px;
@@ -37,12 +38,7 @@ export const Content = styled.div`
   .actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-
-    button {
-      width: 2.25rem;
-      height: 2.25rem;
-    }
+    gap: 0.25rem;
   }
 
   .primaryAction {
@@ -71,19 +67,23 @@ export const Content = styled.div`
     pointer-events: none;
   }
 
+  /* No mobile a navegacao entre graficos fica na barra inferior (BottomNav). */
   nav {
-    height: 3.5rem;
-    display: flex;
+    display: none;
+    align-self: stretch;
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
 
     a {
       position: relative;
-      height: 3.5rem;
+      min-width: ${TOUCH_TARGET};
+      min-height: ${TOUCH_TARGET};
+      align-self: stretch;
       padding: 0 0.75rem;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       color: ${cssVar.textSecondary};
       transition: ${cssVar.transition};
 
@@ -126,18 +126,21 @@ export const Content = styled.div`
     }
   }
 
-  @media (max-width: 640px) {
-    padding: 0 0.75rem;
-    gap: 0.5rem;
-
+  ${below.sm`
     img {
-      display: none;
+      max-height: 32px;
     }
-    nav a {
-      padding: 0 0.5rem;
+  `}
+
+  ${media.md`
+    padding: 0 2rem;
+    gap: 1rem;
+
+    nav {
+      display: flex;
     }
     .actions {
-      gap: 0.25rem;
+      gap: 0.5rem;
     }
-  }
+  `}
 `;

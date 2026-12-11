@@ -1,38 +1,18 @@
-import { ComponentType, useContext } from "react";
+import { useContext } from "react";
 import { NavLink } from "react-router-dom";
 
 import { Container, Content, Divider } from "./styles";
 import { useGeneratePDF } from "../../../hooks/useGeneratePDF";
 import { ParticulesContext } from "../../../types/Types";
+import { CHART_ROUTES, navLinkClass } from "../../../routes/navigation";
 import { IconButton } from "../IconButton";
 import { ThemeToggle } from "../ThemeToggle";
-import {
-  IconAddParticle,
-  IconCenterOfMassChart,
-  IconEnergyChart,
-  IconMotionChart,
-  IconParticleList,
-  IconPhaseChart,
-  IconProgressChart,
-  IconProps,
-  IconReport,
-} from "../Icon";
+import { IconAddParticle, IconParticleList, IconReport } from "../Icon";
 
 import logoImage from "../../../assets/GO.svg";
 
-const ROUTES: { to: string; label: string; Icon: ComponentType<IconProps> }[] = [
-  { to: "/", label: "Centro de massa", Icon: IconCenterOfMassChart },
-  { to: "/secondChart", label: "Movimento", Icon: IconMotionChart },
-  { to: "/progress", label: "Progresso", Icon: IconProgressChart },
-  { to: "/phase", label: "Espaço de fase", Icon: IconPhaseChart },
-  { to: "/energy", label: "Energia", Icon: IconEnergyChart },
-];
-
-const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  isActive ? "active" : "";
-
 export function Header() {
-  const { particules, handleShowDisplay, handleOpenNewParticuleModal } =
+  const { particules, isDrawerOpen, toggleDrawer, handleOpenNewParticuleModal } =
     useContext(ParticulesContext);
   const { PDFGenerate } = useGeneratePDF();
 
@@ -43,7 +23,7 @@ export function Header() {
       <Content>
         <img src={logoImage} alt="GO-CM" />
         <nav aria-label="Gráficos">
-          {ROUTES.map(({ to, label, Icon }) => (
+          {CHART_ROUTES.map(({ to, label, Icon }) => (
             <NavLink
               key={to}
               className={navLinkClass}
@@ -60,8 +40,10 @@ export function Header() {
             variant="outlined"
             className="withBadge"
             aria-label={listLabel}
+            aria-expanded={isDrawerOpen}
+            aria-controls="particle-drawer"
             title={listLabel}
-            onClick={handleShowDisplay}
+            onClick={toggleDrawer}
           >
             <IconParticleList />
             <span className="badge" aria-hidden="true">

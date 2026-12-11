@@ -2,6 +2,7 @@
 import type { ChartOptions, ChartType } from "chart.js";
 import { CHART_ANIMATION, chartColors } from "../../styles/chartTokens";
 import type { Bounds } from "../../utils/isometric";
+import { PINCH_ZOOM } from "./zoom";
 
 type ChartColors = ReturnType<typeof chartColors>;
 
@@ -101,6 +102,7 @@ export function createChartOptions<T extends ChartType>({
     plugins: {
       legend: legend ?? { display: false },
       tooltip: { enabled: tooltip, ...tooltipStyle(colors) },
+      zoom: PINCH_ZOOM,
     },
   };
   return options as ChartOptions<T>;
