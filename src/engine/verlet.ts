@@ -1,6 +1,7 @@
 import { round } from "../utils/format";
 import { CenterOfMass } from "./centerOfMass";
 import { PRECISION } from "./constants";
+import { magnitude } from "./vectors";
 
 export interface AxisState {
   p: number; // posicao
@@ -17,14 +18,19 @@ export interface SimulationRow {
   kineticEnergy: number;
 }
 
+// Todas as series tem o mesmo tamanho: o indice i corresponde ao instante t[i].
 export interface SimulationResult {
   t: number[];
-  r: number[];
-  velocityV: number[];
-  accelerationA: number[];
+  x: number[]; // posicao do CM no eixo x
+  y: number[]; // posicao do CM no eixo y
+  vx: number[]; // velocidade do CM no eixo x
+  vy: number[]; // velocidade do CM no eixo y
+  r: number[]; // modulo do vetor posicao do CM: sqrt(x^2 + y^2)
+  velocityV: number[]; // modulo da velocidade: sqrt(vx^2 + vy^2)
+  accelerationA: number[]; // modulo da aceleracao (constante)
   newData: { x: number; y: number }[];
   tableData: SimulationRow[];
-  kineticEnergy: number[];
+  kineticEnergy: number[]; // (1/2) * M * (vx^2 + vy^2)
 }
 
 // Velocity Verlet - forma geral (aceleracao variavel, a = F(p)/m):
@@ -42,8 +48,9 @@ export function verletStep({ p, v, a }: AxisState, dt: number) {
   };
 }
 
-export function kineticEnergy(m: number, v: number): number {
-  return (m * Math.pow(v, 2)) / 2;
+// Ec = (1/2) * m * |v|^2, com |v|^2 = vx^2 + vy^2.
+export function kineticEnergy(m: number, vx: number, vy = 0): number {
+  return (m * (vx * vx + vy * vy)) / 2;
 }
 
 type SimulationInput = Pick<CenterOfMass, "x" | "y" | "aCmX" | "aCmY" | "aCmR" | "mr">;
@@ -53,44 +60,31 @@ export function runSimulation(
   dt: number,
   tMax: number
 ): SimulationResult {
+  // Estado inicial: CM em repouso na posicao calculada.
+  const t = [0];
   const x = [cm.x];
   const y = [cm.y];
   const vx = [0];
   const vy = [0];
-  const energy = [0];
-  const t = [0];
-  const r = [cm.aCmR]; // modulo do vetor posicao (parte do valor de aCmR, como antes)
-  const velocityV = [0];
-  const accelerationA = [cm.aCmR];
 
-  for (let i = 0; t[t.length - 1] < tMax; i++) {
-    t.push(round(i * dt, PRECISION.TIME));
-
+  // Mesmo criterio de parada de antes: o ultimo instante e o primeiro >= tMax.
+  for (let i = 0; t[i] < tMax; i++) {
     const nx = verletStep({ p: x[i], v: vx[i], a: cm.aCmX }, dt);
     const ny = verletStep({ p: y[i], v: vy[i], a: cm.aCmY }, dt);
-    const nr = verletStep({ p: r[i], v: velocityV[i], a: accelerationA[i] }, dt);
 
+    t.push(round((i + 1) * dt, PRECISION.TIME));
     x.push(round(nx.p, PRECISION.STATE));
     y.push(round(ny.p, PRECISION.STATE));
-    r.push(round(nr.p, PRECISION.STATE));
-
     vx.push(round(nx.v, PRECISION.STATE));
     vy.push(round(ny.v, PRECISION.STATE));
-    velocityV.push(round(nr.v, PRECISION.STATE));
-
-    accelerationA.push(accelerationA[i]);
-
-    // REVISAR: usa apenas vx (ignora vy). Mantido para preservar os resultados atuais.
-    energy.push(round(kineticEnergy(cm.mr, vx[i]), PRECISION.TIME));
   }
 
-  t.shift();
-  r.shift();
-  accelerationA.shift();
-
-  velocityV.pop();
-  vx.pop();
-  vy.pop();
+  const r = x.map((xi, i) => round(magnitude(xi, y[i]), PRECISION.STATE));
+  const velocityV = vx.map((vxi, i) => round(magnitude(vxi, vy[i]), PRECISION.STATE));
+  const accelerationA = t.map(() => cm.aCmR);
+  const energy = vx.map((vxi, i) =>
+    round(kineticEnergy(cm.mr, vxi, vy[i]), PRECISION.TIME)
+  );
 
   const newData = x.map((xi, i) => ({ x: xi, y: y[i] }));
   const tableData = t.map((ti, i) => ({
@@ -102,5 +96,17 @@ export function runSimulation(
     kineticEnergy: energy[i],
   }));
 
-  return { tableData, t, r, velocityV, accelerationA, newData, kineticEnergy: energy };
+  return {
+    t,
+    x,
+    y,
+    vx,
+    vy,
+    r,
+    velocityV,
+    accelerationA,
+    newData,
+    tableData,
+    kineticEnergy: energy,
+  };
 }
