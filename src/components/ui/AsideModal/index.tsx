@@ -1,9 +1,9 @@
 import { useContext } from "react";
 import Modal from "react-modal";
-import { AiOutlineClose, AiOutlineFieldTime } from "react-icons/ai";
 
 import { ParticuleTable } from "../ParticuleTable";
 import { PhysicalValue } from "../PhysicalValue";
+import { IconClose, IconSimulationTime } from "../Icon";
 import { useAsideModal } from "../../../hooks/useAsideModal";
 import { ParticulesContext } from "../../../types/Types";
 import { DT_MAX, DT_MIN, DT_STEP } from "../../../engine/constants";
@@ -33,16 +33,16 @@ export function AsideModal() {
       className="react-modal-content-aside"
     >
       <Content>
-        <CloseButton onClick={handleShowDisplay}>
-          <AiOutlineClose />
+        <CloseButton aria-label="Fechar" onClick={handleShowDisplay}>
+          <IconClose />
         </CloseButton>
         <div className="Parameters-CM">
           <h3>Parametros do CM</h3>
           <InputsContainer onSubmit={handleTimeSimulation}>
             <input type="submit" id="chkbox" />
             <div className="inputContainer">
-              <label htmlFor="chkbox">
-                <AiOutlineFieldTime />
+              <label htmlFor="chkbox" title="Aplicar tempo de simulação">
+                <IconSimulationTime />
               </label>
 
               <input

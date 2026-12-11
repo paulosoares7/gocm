@@ -165,11 +165,6 @@ export const InputsContainer = styled.form`
     height: 2rem;
     flex-shrink: 0;
     border-radius: 50%;
-
-    svg {
-      width: 1.25rem;
-      height: 1.25rem;
-    }
   }
 
   @media (max-width: 375px) {

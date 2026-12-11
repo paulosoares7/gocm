@@ -1,5 +1,5 @@
 import { Container, List } from "./styles";
-import { BiEditAlt, BiTrashAlt } from "react-icons/bi";
+import { IconEdit, IconRemove } from "../Icon";
 import { useParticuleTable } from "../../../hooks/useParticuleTable";
 import { PhysicalValue } from "../PhysicalValue";
 import { useContext } from "react";
@@ -11,8 +11,8 @@ export function ParticuleTable() {
   const { editParticule, removeParticule } = useParticuleTable();
 
   const actions = [
-    { label: "Editar", icon: <BiEditAlt />, onClick: editParticule, variant: "ghost" as const },
-    { label: "Remover", icon: <BiTrashAlt />, onClick: removeParticule, variant: "danger" as const },
+    { label: "Editar", icon: <IconEdit />, onClick: editParticule, variant: "ghost" as const },
+    { label: "Remover", icon: <IconRemove />, onClick: removeParticule, variant: "danger" as const },
   ];
 
   return (

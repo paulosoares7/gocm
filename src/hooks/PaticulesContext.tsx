@@ -5,7 +5,11 @@ import {
 } from "../types/Types";
 import { useActions } from "./useActions";
 import { DEFAULT_DT } from "../engine/constants";
-import { isParticuleFormValid, parseParticuleForm } from "../utils/particule";
+import {
+  EMPTY_PARTICULE_FORM,
+  isParticuleFormValid,
+  parseParticuleForm,
+} from "../utils/particule";
 
 export function ParticulesProvider({ children }: ParticulesProviderProps) {
   const {
@@ -29,12 +33,7 @@ export function ParticulesProvider({ children }: ParticulesProviderProps) {
     background: "",
   });
 
-  const [nameParticuleToEdit, setNameParticuleToEdit] = useState("");
-  const [positionXToEdit, setPositionXToEdit] = useState("");
-  const [positionYToEdit, setPositionYToEdit] = useState("");
-  const [degreesToEdit, setDegreesToEdit] = useState("");
-  const [forceToEdit, setForceToEdit] = useState("");
-  const [massToEdit, setMassToEdit] = useState("");
+  const [editForm, setEditForm] = useState(EMPTY_PARTICULE_FORM);
 
   const [range, setRange] = useState<number>(DEFAULT_DT);
   const [showDisplay, setShowDisplay] = useState(false);
@@ -52,21 +51,13 @@ export function ParticulesProvider({ children }: ParticulesProviderProps) {
   function handleEditOldParticule(event: FormEvent) {
     event.preventDefault();
 
-    const form = {
-      nameParticule: nameParticuleToEdit,
-      positionX: positionXToEdit,
-      positionY: positionYToEdit,
-      degrees: degreesToEdit,
-      force: forceToEdit,
-      mass: massToEdit,
-    };
-    if (!isParticuleFormValid(form)) return;
+    if (!isParticuleFormValid(editForm)) return;
 
     setParticules([
       ...particules,
       {
         id: currentParticule.id,
-        ...parseParticuleForm(form),
+        ...parseParticuleForm(editForm),
         background: currentParticule.background,
       },
     ]);
@@ -79,12 +70,7 @@ export function ParticulesProvider({ children }: ParticulesProviderProps) {
       value={{
         setCurrentParticule,
         setParticules,
-        setNameParticuleToEdit,
-        setPositionXToEdit,
-        setPositionYToEdit,
-        setDegreesToEdit,
-        setForceToEdit,
-        setMassToEdit,
+        setEditForm,
         setInsertTimeSimulation,
         setIsEdit,
         setRange,
@@ -97,12 +83,7 @@ export function ParticulesProvider({ children }: ParticulesProviderProps) {
         isEdit,
         isParticuleModalOpen,
         particules,
-        nameParticuleToEdit,
-        positionXToEdit,
-        positionYToEdit,
-        degreesToEdit,
-        forceToEdit,
-        massToEdit,
+        editForm,
         insertTimeSimulation,
 
         CreateNewParticule,

@@ -9,35 +9,35 @@ export function buildChartsOptions(palette: ThemePalette) {
   const colors = chartColors(palette);
 
   return {
-    firstChartOptions: createChartOptions({
+    firstChartOptions: createChartOptions<"bubble">({
       colors,
       xTitle: "x (m)",
       yTitle: "y (m)",
       legend: pointLegend("bottom", "start", colors),
       tooltip: false,
     }),
-    secondChartOptions: createChartOptions({
+    secondChartOptions: createChartOptions<"scatter">({
       colors,
       xTitle: "x (m)",
       yTitle: "y (m)",
     }),
-    EMChartOptions: createChartOptions({
+    EMChartOptions: createChartOptions<"bar">({
       colors,
       xTitle: TIME_AXIS,
       yTitle: "Energia (J)",
       legend: pointLegend("top", "center", colors),
     }),
-    positionChartOptions: createChartOptions({
+    positionChartOptions: createChartOptions<"line">({
       colors,
       xTitle: TIME_AXIS,
       yTitle: "Posição (m)",
     }),
-    velocityChartOptions: createChartOptions({
+    velocityChartOptions: createChartOptions<"line">({
       colors,
       xTitle: TIME_AXIS,
       yTitle: "Velocidade (m/s)",
     }),
-    acelerationChartOptions: createChartOptions({
+    acelerationChartOptions: createChartOptions<"line">({
       colors,
       xTitle: TIME_AXIS,
       yTitle: "Aceleração (m/s²)",

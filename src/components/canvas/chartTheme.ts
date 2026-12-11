@@ -1,25 +1,29 @@
-// Tema e fabricas de opcoes dos graficos (Chart.js).
+// Tema e fabricas de opcoes dos graficos (Chart.js v4).
+import type { ChartOptions, ChartType } from "chart.js";
 import { CHART_ANIMATION, chartColors } from "../../styles/chartTokens";
 
 type ChartColors = ReturnType<typeof chartColors>;
 
+// Eixo cartesiano na sintaxe v4: a linha do eixo fica em `border`
+// (substitui grid.borderColor / grid.drawBorder da v3).
 export function buildAxis(title: string, c: ChartColors) {
   return {
     border: {
+      display: true,
       color: c.axisLine,
     },
     ticks: {
       color: c.tick,
     },
     grid: {
+      color: c.grid,
       tickColor: c.tickMark,
       tickLength: 7,
-      color: c.grid,
     },
     title: {
-      color: c.axisTitle,
       display: true,
       text: title,
+      color: c.axisTitle,
     },
   };
 }
@@ -40,7 +44,7 @@ export function pointLegend(
     labels: {
       color: c.legendLabel,
       usePointStyle: true,
-      pointStyle: "circle",
+      pointStyle: "circle" as const,
       textAlign: "left" as const,
     },
   };
@@ -64,14 +68,15 @@ interface ChartOptionsConfig {
   tooltip?: boolean; // padrao: habilitado
 }
 
-export function createChartOptions({
+// Opcoes tipadas pelo tipo de grafico (bar, line, bubble, scatter).
+export function createChartOptions<T extends ChartType>({
   colors,
   xTitle,
   yTitle,
   legend,
   tooltip = true,
-}: ChartOptionsConfig) {
-  return {
+}: ChartOptionsConfig): ChartOptions<T> {
+  const options: ChartOptions = {
     responsive: true,
     maintainAspectRatio: false,
     animation: CHART_ANIMATION,
@@ -79,8 +84,8 @@ export function createChartOptions({
       active: { animation: { duration: CHART_ANIMATION.duration } },
     },
     scales: {
-      y: buildAxis(yTitle, colors),
       x: buildAxis(xTitle, colors),
+      y: buildAxis(yTitle, colors),
     },
     layout: {
       padding: 2,
@@ -90,4 +95,5 @@ export function createChartOptions({
       tooltip: { enabled: tooltip, ...tooltipStyle(colors) },
     },
   };
+  return options as ChartOptions<T>;
 }

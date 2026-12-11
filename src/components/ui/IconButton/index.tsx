@@ -19,9 +19,9 @@ export const IconButton = styled.button.attrs({ type: "button" })<{
   ${interactive}
   ${focusRing}
 
+  /* Tamanho dos icones definido no modulo Icon (size 20, strokeWidth 1.75). */
   svg {
-    width: 1.5rem;
-    height: 1.5rem;
+    flex-shrink: 0;
   }
 
   &:hover:not(:disabled) {

@@ -1,4 +1,6 @@
-// Registro unico dos elementos do Chart.js usados pelos graficos da aplicacao.
+// Registro unico (Chart.js v4) de escalas, elementos e plugins usados pelos graficos.
+// Os controladores (bar, line, bubble, scatter) sao registrados pelos
+// componentes tipados do react-chartjs-2 v5.
 import {
   Chart as ChartJS,
   BarElement,

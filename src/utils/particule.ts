@@ -14,6 +14,27 @@ export interface ParticuleForm {
   mass: string;
 }
 
+export const EMPTY_PARTICULE_FORM: ParticuleForm = {
+  nameParticule: "",
+  positionX: "",
+  positionY: "",
+  degrees: "",
+  force: "",
+  mass: "",
+};
+
+// Dados salvos para edicao -> campos do formulario (texto).
+export function toParticuleForm(data: LoadDataToEdit): ParticuleForm {
+  return {
+    nameParticule: data.oldName,
+    positionX: `${data.oldPositionX}`,
+    positionY: `${data.oldPositionY}`,
+    degrees: `${data.oldDegrees}`,
+    force: `${data.oldForce}`,
+    mass: `${data.oldMass}`,
+  };
+}
+
 // Valido quando nenhum campo esta vazio.
 export function isParticuleFormValid(form: ParticuleForm): boolean {
   return (

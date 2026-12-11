@@ -1,4 +1,5 @@
 import { createContext, FormEvent, ReactNode } from "react";
+import type { ParticuleForm } from "../utils/particule";
 
 export interface ParticulesProviderProps {
   children: ReactNode;
@@ -32,12 +33,7 @@ export type ParticuleInputProps = Omit<Particule, "id" | "background">;
 
 export interface ParticulesContextData {
   setParticules: React.Dispatch<React.SetStateAction<Particule[]>>;
-  setNameParticuleToEdit: React.Dispatch<React.SetStateAction<string>>;
-  setPositionXToEdit: React.Dispatch<React.SetStateAction<string>>;
-  setPositionYToEdit: React.Dispatch<React.SetStateAction<string>>;
-  setDegreesToEdit: React.Dispatch<React.SetStateAction<string>>;
-  setForceToEdit: React.Dispatch<React.SetStateAction<string>>;
-  setMassToEdit: React.Dispatch<React.SetStateAction<string>>;
+  setEditForm: React.Dispatch<React.SetStateAction<ParticuleForm>>;
   setIsEdit: React.Dispatch<React.SetStateAction<boolean>>;
   setInsertTimeSimulation: React.Dispatch<React.SetStateAction<number>>;
   setRange: React.Dispatch<React.SetStateAction<number>>;
@@ -52,12 +48,7 @@ export interface ParticulesContextData {
   showDisplay: boolean;
 
   particules: Particule[];
-  nameParticuleToEdit: string;
-  positionXToEdit: string;
-  positionYToEdit: string;
-  degreesToEdit: string;
-  forceToEdit: string;
-  massToEdit: string;
+  editForm: ParticuleForm; // campos da particula em edicao
   currentParticule: LoadDataToEdit;
 
   isEdit: boolean;
