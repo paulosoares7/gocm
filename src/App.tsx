@@ -9,6 +9,7 @@ import { ThemeProvider } from "./hooks/ThemeContext";
 
 import { GlobalStyle } from "./styles/global";
 import { NewPartículeModal } from "./components/ui/NewParticuleModal";
+import { UpdatePrompt } from "./components/ui/UpdatePrompt";
 
 Modal.setAppElement("#root");
 
@@ -21,6 +22,7 @@ function App() {
             <Router>
               <Dashboard />
               <NewPartículeModal />
+              <UpdatePrompt />
               <GlobalStyle />
             </Router>
           </PlaybackProvider>

@@ -1,18 +1,26 @@
 import { useContext } from "react";
 import { ParticulesContext } from "../types/Types";
 
-import pdfMake from "pdfmake/build/pdfmake";
-import pdfFonts from "pdfmake/build/vfs_fonts";
-import { TDocumentDefinitions } from "pdfmake/interfaces";
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
 import { useSimulation } from "./SimulationContext";
+
+// pdfmake e as fontes VFS (~800 kB) so sao baixados ao gerar o relatorio.
+async function loadPdfMake() {
+  const [{ default: pdfMake }, fonts] = await Promise.all([
+    import("pdfmake/build/pdfmake"),
+    import("pdfmake/build/vfs_fonts"),
+  ]);
+  const mod = fonts as any;
+  pdfMake.vfs = (mod.default ?? mod).pdfMake?.vfs ?? (globalThis as any).pdfMake?.vfs;
+  return pdfMake;
+}
 
 export function useGeneratePDF() {
   const { particules } = useContext(ParticulesContext);
   const { centerOfMass: tablesValues, simulation } = useSimulation();
   const { tableData } = simulation;
 
-  function PDFGenerate() {
-    pdfMake.vfs = pdfFonts.pdfMake.vfs;
+  async function PDFGenerate() {
 
     const tableParticules = particules.map((particule) => [
       {
@@ -233,6 +241,7 @@ export function useGeneratePDF() {
       ],
       footer: [],
     };
+    const pdfMake = await loadPdfMake();
     pdfMake.createPdf(docDefinitions).download("relatório.pdf");
   }
   return {

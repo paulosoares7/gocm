@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://cmgo.netlify.app/">
-    <img alt="GoCM" src="https://cmgo.netlify.app/static/media/GO.e2a5b4c53594ac408068afb00f0eaca3.svg" width="320" />
+    <img alt="GoCM" src="./src/assets/GO.svg" width="320" />
   </a>
 </p>
 <h1 align="center">
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  Go CM é uma ferramenta que lhe auxiliará nas abordagens física referentes ao centro de massa em um sistema de patículas. 
+  Go CM é uma ferramenta que auxilia na abordagem física do centro de massa em um sistema de partículas. 
 </p>
 
  <p align="center">
@@ -24,17 +24,17 @@
   <a href="https://twitter.com/PauloRougdries/">
      <img alt="Siga no Twitter" src="https://img.shields.io/twitter/url?label=%40PauloRougdries&style=social&url=https%3A%2F%2Ftwitter.com%2FPauloRougdries">
   </a>
-   <a href="https://github.com/paulosoares7/todo/commits/main">
+   <a href="https://github.com/paulosoares7/gocm/commits/main">
       <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/paulosoares7/gocm?color=%23E6000F">
    </a>
    <img alt="License" src="https://img.shields.io/badge/license-MIT-brightgreen">
-    <a href="https://github.com/paulosaores7/todo/stargazers">
-      <img alt="Stargazers" src="https://img.shields.io/github/stars/paulosoares7/todo?style=social">
+    <a href="https://github.com/paulosoares7/gocm/stargazers">
+      <img alt="Stargazers" src="https://img.shields.io/github/stars/paulosoares7/gocm?style=social">
     </a>   
 </p>
 
 <h4 align="center"> 
-	 🏁 Go CM ✔ Finalizado 🏁
+	 🚧 Go CM v2.0.0 — PWA instalável e offline 🚧
 </h4>
 
 <h2 align="center">
@@ -49,23 +49,26 @@
 
 ## 💻 Sobre o projeto
 
-🔴 Go CM - É uma ferramenta cumputacional de cunho educacional 👨🏽‍🏫 ou científico 📈. Foi desenvolvido com o objetivo de descrever o movimento do Centro de Massa, tornando - se mais uma opção para 
-auxiliar a abordagem desta temática em um sistema de partículas de forma dinâmica, possibiliando o usuário fazer obsevações, manipulações e discussões dos respectivos dados do sistema criado.🚀👨🏾‍🚀 
+🔴 Go CM - É uma ferramenta computacional de cunho educacional 👨🏽‍🏫 ou científico 📈. Foi desenvolvido com o objetivo de descrever o movimento do Centro de Massa, tornando-se mais uma opção para 
+auxiliar a abordagem desta temática em um sistema de partículas de forma dinâmica, possibilitando ao usuário fazer observações, manipulações e discussões dos respectivos dados do sistema criado.🚀👨🏾‍🚀 
 <p>
-  Esta ferramenta é oriundo de trabalho de conclusão de curso do acadêmico Paulo Soares (Autor), do curso de licenciatura em Física do Instituto Federal do Amazonas - 
-  Campus Manaus Centro. Este recurso foi densenvolvido com carinho em prol ao ensino de Física, pois acreditamos no ideal de que a 
+  Esta ferramenta é oriunda do trabalho de conclusão de curso do acadêmico Paulo Soares (Autor), do curso de licenciatura em Física do Instituto Federal do Amazonas - 
+  Campus Manaus Centro. Este recurso foi desenvolvido com carinho em prol ao ensino de Física, pois acreditamos no ideal de que a 
   educação abre novos caminhos para o desenvolvimento pessoal do estudante.
 </p>
  
  ## ✨ Funcionalidades
 
-  - **📋 Adicionar Partículas**
-  - **✏ Editar Partículas**
-  - **🗑️ Excluir Partículas**
-  - **📃 Emitir Relatório em PDF**
-  - **📈 Gráfico para posicionar o Centro de Massa**
+  - **📋 Adicionar, editar e excluir partículas** (painel lateral no desktop e bottom sheet no mobile)
+  - **📃 Emitir relatório em PDF** (gerado no navegador, também offline)
+  - **📈 Gráfico para posicionar o Centro de Massa**, com vetores de força, resultante e aceleração e escala isométrica
+  - **🎬 Cena animada** em Canvas 2D com Play/Pause/Passo/Reset e cursor de tempo sincronizado com os gráficos
+  - **👻 Trajetória fantasma** para comparar simulações e **polígono de forças** (soma vetorial)
   - **📉 Gráfico do movimento do Centro de Massa**
-  - **📊 Gráfico da Energia cinética, módulo da posição, velocidade e aceleração em relação ao tempo**
+  - **📊 Progresso no tempo**: posição, velocidade, aceleração, energia cinética, momento linear e impulso, com reta tangente e área sob a curva
+  - **🌀 Espaço de fase** (v × x) e **⚡ Trabalho × Energia cinética**
+  - **🌗 Tema claro/escuro** e zoom por pinça nos gráficos
+  - **📲 PWA**: instalável, funciona offline e avisa quando há nova versão
 
  ## 🎨 Layout
 
@@ -91,7 +94,7 @@ O layout da aplicação para web:
 ### Pré-requisitos
 
 Antes de começar, você vai precisar ter instalado em sua máquina as seguintes ferramentas:
-[Git](https://git-scm.com), [Node.js](https://nodejs.org/en/). 
+[Git](https://git-scm.com), [Node.js](https://nodejs.org/en/) 20.19+ ou 22.12+ (exigido pelo Vite 8) e [Yarn](https://classic.yarnpkg.com/). 
 Além disto é bom ter um editor para trabalhar com o código como [VSCode](https://code.visualstudio.com/)
 ```bash
 # Clone este repositório
@@ -101,24 +104,38 @@ $ git clone git@github.com:paulosoares7/gocm.git
 $ cd gocm
 
 # Instale as dependências
-$ npm install
+$ yarn
 
-# Execute a aplicação em modo de desenvolvimento
-$ npm run start
+# Execute a aplicação em modo de desenvolvimento (Vite)
+$ yarn dev
 
-# A aplicação será aberta na porta:3000 - acesse http://localhost:3000
+# A aplicação será aberta na porta 3000 - acesse http://localhost:3000
 ```
+
+Outros scripts:
+
+| Comando | Descrição |
+|---|---|
+| `yarn build` | Gera a versão de produção em `build/` (com service worker e manifesto PWA) |
+| `yarn preview` | Serve o build localmente em http://localhost:4173 (permite testar a instalação e o modo offline) |
+| `yarn test` | Executa os testes do motor físico com Vitest |
+| `yarn typecheck` | Verifica os tipos com o TypeScript |
+
+> Variáveis de ambiente devem usar o prefixo `VITE_` e ser lidas com `import.meta.env.VITE_*`.
 ## 🛠 Tecnologias
 
 As seguintes ferramentas foram usadas na construção do projeto
 
-#### **Website**  ([React](https://reactjs.org/)  +  [TypeScript](https://www.typescriptlang.org/))
+#### **Website**  ([React](https://react.dev/)  +  [TypeScript](https://www.typescriptlang.org/))
 
+-   **[Vite](https://vite.dev)** (build e servidor de desenvolvimento)
+-   **[Vite PWA](https://vite-pwa-org.netlify.app)** (manifesto, service worker e precache offline)
+-   **[Vitest](https://vitest.dev)** (testes)
 -   **[Styled Components](https://styled-components.com)**
--   **[React Icons](react-icons.github.io)**
--   **[PDFMake](http://pdfmake.org)**
--   **[React Router](https://v5.reactrouter.com/web/guides/quick-start)**
--   **[ChartJS](https://www.chartjs.org)**
+-   **[Lucide](https://lucide.dev)** (ícones)
+-   **[PDFMake](http://pdfmake.org)** (carregado sob demanda)
+-   **[React Router](https://reactrouter.com)**
+-   **[Chart.js 4](https://www.chartjs.org)** + **[chartjs-plugin-zoom](https://www.chartjs.org/chartjs-plugin-zoom/)**
 -   **[Polished](https://polished.js.org)**
 
 > Veja o arquivo  [package.json](https://github.com/paulosoares7/gocm/blob/main/package.json)
@@ -135,7 +152,7 @@ As seguintes ferramentas foram usadas na construção do projeto
 
 ## 📝 Licença
 
-Este projeto esta sobe a licença [MIT](./LICENSE).
+Este projeto está sob a licença [MIT](./LICENSE).
 
 Feito com ❤️ por Paulo Soares 👋🏽 [Entre em contato!](https://www.linkedin.com/in/paulosoares7)
 

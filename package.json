@@ -1,6 +1,6 @@
 {
   "name": "cmgo",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "dependencies": {
     "@types/pdfmake": "^0.1.21",
@@ -15,7 +15,6 @@
     "react-dom": "^18.0.0",
     "react-modal": "^3.14.4",
     "react-router-dom": "^6.3.0",
-    "react-scripts": "5.0.0",
     "web-vitals": "^2.1.0"
   },
   "devDependencies": {
@@ -28,20 +27,22 @@
     "@types/react-dom": "^17.0.14",
     "@types/react-modal": "^3.13.1",
     "@types/styled-components": "^5.1.24",
+    "@vitejs/plugin-react": "^6.3.1",
     "styled-components": "^5.3.5",
-    "typescript": "^4.4.2"
+    "typescript": "^4.4.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-svgr": "^5.2.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "browserslist": {
     "production": [
@@ -54,5 +55,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "type": "module"
 }
