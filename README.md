@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://cmgo.netlify.app/">
+  <a href="https://cmgo.vercel.app/">
     <img alt="GoCM" src="./src/assets/GO.svg" width="320" />
   </a>
 </p>
