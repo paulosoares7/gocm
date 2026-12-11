@@ -7,6 +7,7 @@ import {
   IconPhaseChart,
   IconProgressChart,
   IconProps,
+  IconScene,
 } from "../components/ui/Icon";
 
 export interface ChartRoute {
@@ -18,6 +19,7 @@ export interface ChartRoute {
 
 export const CHART_ROUTES: ChartRoute[] = [
   { to: "/", label: "Centro de massa", short: "CM", Icon: IconCenterOfMassChart },
+  { to: "/scene", label: "Cena animada", short: "Cena", Icon: IconScene },
   { to: "/secondChart", label: "Movimento", short: "Movimento", Icon: IconMotionChart },
   { to: "/progress", label: "Progresso", short: "Progresso", Icon: IconProgressChart },
   { to: "/phase", label: "Espaço de fase", short: "Fase", Icon: IconPhaseChart },

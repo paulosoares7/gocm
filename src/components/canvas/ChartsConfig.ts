@@ -3,27 +3,41 @@ import { chartColors, physicsColors } from "../../styles/chartTokens";
 import { ThemePalette } from "../../styles/theme";
 import { createChartOptions, pointLegend } from "./chartTheme";
 import type { TangentAreaOptions } from "./plugins/tangentArea";
+import type { TimeCursorOptions } from "./plugins/timeCursor";
 
 const TIME_AXIS = "Tempo (s)";
 
 type Colors = ReturnType<typeof chartColors>;
 
-// Grafico temporal f(t) com reta tangente e area sob a curva.
+// Cursor vertical do instante atual da reproducao.
+function timeCursor(colors: Colors, palette: ThemePalette): TimeCursorOptions {
+  return {
+    color: palette.primary,
+    labelBackground: colors.tooltipBg,
+    labelColor: colors.tooltipTitle,
+  };
+}
+
+// Grafico temporal f(t) com reta tangente, area sob a curva e cursor de tempo.
 function timeSeriesOptions(
   colors: Colors,
+  palette: ThemePalette,
   yTitle: string,
-  tangentArea: Omit<TangentAreaOptions, "labelBackground" | "labelColor">
+  tangentArea: Omit<TangentAreaOptions, "labelBackground" | "labelColor">,
+  withLegend = false
 ): ChartOptions<"line"> {
   const options = createChartOptions<"line">({
     colors,
     xTitle: TIME_AXIS,
     yTitle,
     indexHover: true,
+    legend: withLegend ? pointLegend("top", "center", colors) : undefined,
   });
   return {
     ...options,
     plugins: {
       ...options.plugins,
+      timeCursor: timeCursor(colors, palette),
       tangentArea: {
         ...tangentArea,
         labelBackground: colors.tooltipBg,
@@ -31,6 +45,13 @@ function timeSeriesOptions(
       },
     },
   };
+}
+
+function withTimeCursor<T extends "bar" | "line">(
+  options: ChartOptions<T>,
+  cursor: TimeCursorOptions
+): ChartOptions<T> {
+  return { ...options, plugins: { ...options?.plugins, timeCursor: cursor } } as ChartOptions<T>;
 }
 
 // Opcoes de todos os graficos para a paleta do tema ativo.
@@ -57,12 +78,15 @@ export function buildChartsOptions(palette: ThemePalette) {
       yTitle: "Velocidade (m/s)",
       legend: pointLegend("top", "center", colors),
     }),
-    EMChartOptions: createChartOptions<"bar">({
-      colors,
-      xTitle: TIME_AXIS,
-      yTitle: "Energia (J)",
-      legend: pointLegend("top", "center", colors),
-    }),
+    EMChartOptions: withTimeCursor(
+      createChartOptions<"bar">({
+        colors,
+        xTitle: TIME_AXIS,
+        yTitle: "Energia (J)",
+        legend: pointLegend("top", "center", colors),
+      }),
+      timeCursor(colors, palette)
+    ),
     workEnergyChartOptions: createChartOptions<"line">({
       colors,
       xTitle: TIME_AXIS,
@@ -78,26 +102,39 @@ export function buildChartsOptions(palette: ThemePalette) {
       indexHover: true,
       stacked: true,
     }),
-    positionChartOptions: timeSeriesOptions(colors, "Posição (m)", {
+    positionChartOptions: timeSeriesOptions(colors, palette, "Posição (m)", {
       color: physics.position,
       slopeSymbol: "dr/dt",
       slopeUnit: "m/s",
       areaSymbol: "∫r dt",
       areaUnit: "m·s",
     }),
-    velocityChartOptions: timeSeriesOptions(colors, "Velocidade (m/s)", {
+    velocityChartOptions: timeSeriesOptions(colors, palette, "Velocidade (m/s)", {
       color: physics.velocity,
       slopeSymbol: "a = dv/dt",
       slopeUnit: "m/s²",
       areaSymbol: "Δs",
       areaUnit: "m",
     }),
-    acelerationChartOptions: timeSeriesOptions(colors, "Aceleração (m/s²)", {
+    acelerationChartOptions: timeSeriesOptions(colors, palette, "Aceleração (m/s²)", {
       color: physics.acceleration,
       slopeSymbol: "da/dt",
       slopeUnit: "m/s³",
       areaSymbol: "Δv",
       areaUnit: "m/s",
     }),
+    momentumChartOptions: timeSeriesOptions(
+      colors,
+      palette,
+      "Momento linear (kg·m/s)",
+      {
+        color: physics.velocity,
+        slopeSymbol: "dp/dt = F",
+        slopeUnit: "N",
+        areaSymbol: "∫p dt",
+        areaUnit: "kg·m",
+      },
+      true
+    ),
   };
 }

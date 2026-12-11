@@ -65,6 +65,19 @@ export function linearMomentum(mass: number, v: number[]): number[] {
   return v.map((vi) => mass * vi);
 }
 
+// Modulo do momento linear: |p| = M * sqrt(vx^2 + vy^2).
+export function momentumMagnitude(mass: number, vx: number[], vy: number[]): number[] {
+  return vx.map((vxi, i) => mass * magnitude(vxi, vy[i]));
+}
+
+// Modulo do impulso acumulado da resultante: |J(t)| = |integral de F dt| de 0 a t.
+// Teorema do impulso: J = Δp (com o CM partindo do repouso, |J| = |p|).
+export function impulse(fx: number, fy: number, t: number[]): number[] {
+  const jx = cumulativeIntegral(t, t.map(() => fx));
+  const jy = cumulativeIntegral(t, t.map(() => fy));
+  return jx.map((jxi, i) => magnitude(jxi, jy[i]));
+}
+
 /* ---------- Vetores das particulas ---------- */
 
 export interface ForceVector {

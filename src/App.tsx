@@ -4,6 +4,7 @@ import Modal from "react-modal";
 import { Dashboard } from "./components/ui/Dasboard";
 import { ParticulesProvider } from "./hooks/PaticulesContext";
 import { SimulationProvider } from "./hooks/SimulationContext";
+import { PlaybackProvider } from "./hooks/PlaybackContext";
 import { ThemeProvider } from "./hooks/ThemeContext";
 
 import { GlobalStyle } from "./styles/global";
@@ -16,11 +17,13 @@ function App() {
     <ThemeProvider>
       <ParticulesProvider>
         <SimulationProvider>
-          <Router>
-            <Dashboard />
-            <NewPartículeModal />
-            <GlobalStyle />
-          </Router>
+          <PlaybackProvider>
+            <Router>
+              <Dashboard />
+              <NewPartículeModal />
+              <GlobalStyle />
+            </Router>
+          </PlaybackProvider>
         </SimulationProvider>
       </ParticulesProvider>
     </ThemeProvider>

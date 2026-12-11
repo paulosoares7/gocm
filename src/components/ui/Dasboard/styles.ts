@@ -1,13 +1,14 @@
 import styled from "styled-components";
 import { media } from "../../../styles/breakpoints";
 
-// Layout principal em CSS Grid: header / main (+ drawer) / barra inferior (mobile).
+// Layout principal em CSS Grid: header / reproducao / main (+ drawer) / barra inferior (mobile).
 export const Shell = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   grid-template-areas:
     "header header"
+    "playback playback"
     "main drawer"
     "nav nav";
   height: 100vh; /* fallback para navegadores sem dvh */

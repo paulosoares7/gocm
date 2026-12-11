@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { loadJSON, saveJSON, STORAGE_KEYS } from "../utils/storage";
 
-export type VectorKind = "forces" | "resultant" | "acceleration";
+export type VectorKind = "forces" | "resultant" | "acceleration" | "polygon";
 export type VectorVisibility = Record<VectorKind, boolean>;
 
 const DEFAULT_VISIBILITY: VectorVisibility = {
   forces: true,
   resultant: true,
   acceleration: false,
+  polygon: true, // mini-painel do poligono de forcas
 };
 
 // Quais vetores aparecem no grafico do CM (persistido no localStorage).

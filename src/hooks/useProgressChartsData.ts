@@ -1,5 +1,6 @@
 import { useSimulation } from "./SimulationContext";
 import { useTheme } from "./ThemeContext";
+import { impulse, momentumMagnitude } from "../engine/derived";
 import { physicsColors, withAlpha } from "../styles/chartTokens";
 
 function lineDataset(label: string, data: number[], color: string, tension = 0.1) {
@@ -17,8 +18,9 @@ function lineDataset(label: string, data: number[], color: string, tension = 0.1
 }
 
 export function useProgressChartsData() {
-  const { t, r, velocityV, accelerationA, kineticEnergy } =
-    useSimulation().simulation;
+  const { simulation, centerOfMass } = useSimulation();
+  const { t, r, vx, vy, velocityV, accelerationA, kineticEnergy } = simulation;
+  const { mr, fx, fy } = centerOfMass;
   const colors = physicsColors(useTheme().palette);
 
   const EMChartData = {
@@ -62,8 +64,22 @@ export function useProgressChartsData() {
     ],
   };
 
+  // Momento linear p(t) = M·|v| e impulso acumulado |J(t)| = |F|·t (J = Δp).
+  const momentumChartData = {
+    labels: t,
+    datasets: [
+      lineDataset("Momento linear p = M·v", momentumMagnitude(mr, vx, vy), colors.velocity),
+      {
+        ...lineDataset("Impulso J = ∫F dt", impulse(fx, fy, t), colors.force),
+        borderDash: [6, 4],
+        backgroundColor: withAlpha(colors.force, 0.6),
+      },
+    ],
+  };
+
   return {
     EMChartData,
+    momentumChartData,
     positionChartData,
     velocityChartData,
     acelerationChartData,

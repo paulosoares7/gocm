@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { TOUCH_TARGET } from "../../../styles/breakpoints";
-import { buttonPrimary, inputField, rangeSlider } from "../../../styles/mixins";
+import { buttonPrimary, inputField } from "../../../styles/mixins";
 import { cssVar } from "../../../styles/theme";
 
 export const Section = styled.section`
@@ -18,17 +18,6 @@ export const Section = styled.section`
     margin-bottom: 0.5rem;
     font-size: 0.9375rem;
     font-weight: 600;
-  }
-
-  output {
-    color: ${cssVar.primary};
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-  }
-
-  input[type="range"] {
-    ${rangeSlider}
-    width: 100%;
   }
 `;
 

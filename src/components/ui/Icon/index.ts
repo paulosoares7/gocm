@@ -3,6 +3,8 @@
 // exige alterar somente este arquivo.
 import { createElement } from "react";
 import {
+  BookmarkPlus,
+  BookmarkX,
   ChartColumn,
   ChartScatter,
   ChartSpline,
@@ -10,9 +12,14 @@ import {
   FileText,
   ListTree,
   Monitor,
+  Clapperboard,
   Moon,
   Orbit,
+  Pause,
   Pencil,
+  Play,
+  RotateCcw,
+  StepForward,
   Sun,
   Timer,
   Trash2,
@@ -54,6 +61,17 @@ export const IconMotionChart = semanticIcon(ChartSpline, "IconMotionChart");
 export const IconProgressChart = semanticIcon(ChartColumn, "IconProgressChart");
 export const IconPhaseChart = semanticIcon(Orbit, "IconPhaseChart");
 export const IconEnergyChart = semanticIcon(Zap, "IconEnergyChart");
+export const IconScene = semanticIcon(Clapperboard, "IconScene");
+
+// Reproducao
+export const IconPlay = semanticIcon(Play, "IconPlay");
+export const IconPause = semanticIcon(Pause, "IconPause");
+export const IconStep = semanticIcon(StepForward, "IconStep");
+export const IconReset = semanticIcon(RotateCcw, "IconReset");
+
+// Trajetoria fantasma (referencia)
+export const IconSaveReference = semanticIcon(BookmarkPlus, "IconSaveReference");
+export const IconClearReference = semanticIcon(BookmarkX, "IconClearReference");
 
 // Tema
 export const IconThemeLight = semanticIcon(Sun, "IconThemeLight");

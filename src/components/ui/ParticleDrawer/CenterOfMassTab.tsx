@@ -1,15 +1,11 @@
-import { useContext } from "react";
-
 import { useCenterOfMassPanel } from "../../../hooks/useCenterOfMassPanel";
-import { ParticulesContext } from "../../../types/Types";
-import { DT_MAX, DT_MIN, DT_STEP } from "../../../engine/constants";
 import { IconSimulationTime } from "../Icon";
 import { PhysicalValue } from "../PhysicalValue";
 import { Section, InfoGrid, TimeForm } from "./centerOfMassStyles";
 
-// Aba "Centro de massa": tempo de simulacao, precisao (dt) e grandezas do CM.
+// Aba "Centro de massa": tempo de simulacao e grandezas do CM.
+// O passo dt fica na barra de reproducao (PlaybackBar).
 export function CenterOfMassTab() {
-  const { setRange, range } = useContext(ParticulesContext);
   const {
     handleTimeSimulation,
     timeSimulation,
@@ -39,22 +35,6 @@ export function CenterOfMassTab() {
             <IconSimulationTime />
           </button>
         </TimeForm>
-      </Section>
-
-      <Section>
-        <h3>
-          <label htmlFor="cm-precision">Precisão (dt)</label>
-          <output htmlFor="cm-precision">{range}</output>
-        </h3>
-        <input
-          id="cm-precision"
-          type="range"
-          min={DT_MIN}
-          max={DT_MAX}
-          step={DT_STEP}
-          value={range}
-          onChange={(e) => setRange(Number(e.target.value))}
-        />
       </Section>
 
       <Section>

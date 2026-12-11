@@ -6,6 +6,7 @@ const ITEMS: { kind: VectorKind; label: string; color: string; opacity?: number 
   { kind: "forces", label: "Forças", color: cssVar.force, opacity: 0.6 },
   { kind: "resultant", label: "Resultante", color: cssVar.force },
   { kind: "acceleration", label: "Aceleração", color: cssVar.acceleration },
+  { kind: "polygon", label: "Polígono", color: cssVar.force, opacity: 0.8 },
 ];
 
 interface VectorTogglesProps {

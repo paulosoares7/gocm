@@ -11,6 +11,7 @@ import { ChartPanel } from "../../ui/ChartPanel";
 import { VectorToggles } from "../../ui/VectorToggles";
 import { withAxisBounds } from "../chartTheme";
 import { vectorArrowsPlugin } from "../plugins/vectorArrows";
+import { ForcePolygon } from "../ForcePolygon";
 
 export function FirstChart() {
   const { firstChartData, points } = useFirstChartData();
@@ -33,6 +34,7 @@ export function FirstChart() {
     >
       <ChartFrame ref={containerRef}>
         <Bubble data={firstChartData} options={options} plugins={plugins} />
+        {visibility.polygon && <ForcePolygon />}
       </ChartFrame>
     </ChartPanel>
   );
