@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
-import { FirstChart } from "../pages/FirstChart";
-import { Progress } from "../pages/Progess";
-import { SecondChart } from "../pages/SecondChart";
+import { FirstChart } from "../components/canvas/FirstChart";
+import { Progress } from "../components/canvas/Progess";
+import { SecondChart } from "../components/canvas/SecondChart";
 
 export default function MainRoutes() {
   return (
