@@ -20,7 +20,7 @@ const pdfmakeVfsGlobal = (): Plugin => ({
 export default defineConfig({
   envPrefix: "VITE_",
   build: {
-    outDir: "build", // mantem o diretorio publicado pelo netlify.toml
+    outDir: "build", // diretorio publicado (vercel.json / netlify.toml)
     sourcemap: false,
     chunkSizeWarningLimit: 1600, // vfs_fonts do pdfmake (~800 kB) fica em chunk proprio
   },
