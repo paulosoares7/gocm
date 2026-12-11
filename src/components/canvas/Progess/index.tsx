@@ -7,8 +7,9 @@ import {
   velocityChartOptions,
 } from "../ChartsConfig";
 
-import { Container, Content } from "./styles";
+import { Container } from "./styles";
 import { useProgressChartsData } from "../../../hooks/useProgressChartsData";
+import { ChartCard } from "../../ui/ChartCard";
 
 import { ChartContainer, ChartContent } from "../../../styles/global";
 
@@ -20,39 +21,37 @@ export function Progress() {
     acelerationChartData,
   } = useProgressChartsData();
 
+  const charts = [
+    {
+      title: "Energia x tempo",
+      chart: <Bar data={EMChartData} options={EMChartOptions} />,
+    },
+    {
+      title: "Posição x tempo",
+      chart: <Line data={positionChartData} options={positionChartOptions} />,
+    },
+    {
+      title: "Velocidade x tempo",
+      chart: <Line data={velocityChartData} options={velocityChartOptions} />,
+    },
+    {
+      title: "Aceleração x tempo",
+      chart: (
+        <Line data={acelerationChartData} options={acelerationChartOptions} />
+      ),
+    },
+  ];
+
   return (
     <ChartContainer>
       <h1>Progresso</h1>
       <ChartContent>
         <Container>
-          <Content>
-            <h3>
-              <i>Energia x tempo</i>
-            </h3>
-
-            <Bar data={EMChartData} options={EMChartOptions} />
-          </Content>
-          <Content>
-            <h3>
-              <i>Posição x tempo</i>
-            </h3>
-            <Line data={positionChartData} options={positionChartOptions} />
-          </Content>
-          <Content>
-            <h3>
-              <i>Velocidade x tempo</i>
-            </h3>
-            <Line data={velocityChartData} options={velocityChartOptions} />
-          </Content>
-          <Content>
-            <h3>
-              <i>Aceleração x tempo</i>
-            </h3>
-            <Line
-              data={acelerationChartData}
-              options={acelerationChartOptions}
-            />
-          </Content>
+          {charts.map(({ title, chart }) => (
+            <ChartCard key={title} title={title}>
+              {chart}
+            </ChartCard>
+          ))}
         </Container>
       </ChartContent>
     </ChartContainer>

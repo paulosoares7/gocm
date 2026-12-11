@@ -4,15 +4,12 @@ import { ParticulesContext } from "../types/Types";
 import pdfMake from "pdfmake/build/pdfmake";
 import pdfFonts from "pdfmake/build/vfs_fonts";
 import { TDocumentDefinitions } from "pdfmake/interfaces";
-import { useVelocityVerlet } from "./verlet/useVelocityVerlet";
-import { useCMparameters } from "./verlet/useCMparameters";
+import { useSimulation } from "./SimulationContext";
 
 export function useGeneratePDF() {
   const { particules } = useContext(ParticulesContext);
-  const { tableData } = useVelocityVerlet();
-  const { CM } = useCMparameters();
-
-  const tablesValues = CM.data[0];
+  const { centerOfMass: tablesValues, simulation } = useSimulation();
+  const { tableData } = simulation;
 
   function PDFGenerate() {
     pdfMake.vfs = pdfFonts.pdfMake.vfs;

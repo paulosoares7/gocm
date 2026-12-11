@@ -1,30 +1,15 @@
-import { BarElement, Chart } from "chart.js";
 import { Bubble } from "react-chartjs-2";
 
 import { firstChartOptions } from "../ChartsConfig";
 import { useFirstChartData } from "../../../hooks/useFirstChartData";
-
-import {
-  ChartContainer,
-  ChartContent,
-  ResponsiveContent,
-} from "../../../styles/global";
-
-Chart.register(BarElement);
+import { ChartPanel } from "../../ui/ChartPanel";
 
 export function FirstChart() {
   const { firstChartData } = useFirstChartData();
 
   return (
-    <ChartContainer>
-      <h1>
-        <i>Posição do CM</i>
-      </h1>
-      <ChartContent>
-        <ResponsiveContent>
-          <Bubble data={firstChartData} options={firstChartOptions} />
-        </ResponsiveContent>
-      </ChartContent>
-    </ChartContainer>
+    <ChartPanel title="Posição do CM">
+      <Bubble data={firstChartData} options={firstChartOptions} />
+    </ChartPanel>
   );
 }

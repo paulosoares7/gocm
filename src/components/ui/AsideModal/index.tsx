@@ -3,10 +3,12 @@ import Modal from "react-modal";
 import { AiOutlineClose, AiOutlineFieldTime } from "react-icons/ai";
 
 import { ParticuleTable } from "../ParticuleTable";
+import { PhysicalValue } from "../PhysicalValue";
 import { useAsideModal } from "../../../hooks/useAsideModal";
 import { ParticulesContext } from "../../../types/Types";
+import { DT_MAX, DT_MIN, DT_STEP } from "../../../engine/constants";
 
-import { Content, InputsContainer } from "./styles";
+import { CloseButton, Content, InputsContainer } from "./styles";
 
 export function AsideModal() {
   const { setRange, range, showDisplay, handleShowDisplay } =
@@ -27,13 +29,13 @@ export function AsideModal() {
     <Modal
       isOpen={showDisplay}
       onRequestClose={handleShowDisplay}
-      overlayClassName="react-modal-overlay-aside"
+      overlayClassName="react-modal-overlay react-modal-overlay--aside"
       className="react-modal-content-aside"
     >
       <Content>
-        <button onClick={handleShowDisplay}>
+        <CloseButton onClick={handleShowDisplay}>
           <AiOutlineClose />
-        </button>
+        </CloseButton>
         <div className="Parameters-CM">
           <h3>Parametros do CM</h3>
           <InputsContainer onSubmit={handleTimeSimulation}>
@@ -59,9 +61,9 @@ export function AsideModal() {
             </h4>
             <input
               type="range"
-              min="0.01"
-              max="1"
-              step="0.01"
+              min={DT_MIN}
+              max={DT_MAX}
+              step={DT_STEP}
               onChange={(e) => setRange(Number(e.target.value))}
             />
 
@@ -77,19 +79,19 @@ export function AsideModal() {
               <i>CM:</i>
             </h5>
             <h5>
-              <i>x: {valueX} m</i>
+              <PhysicalValue symbol="x" value={valueX} unit="m" />
             </h5>
             <h5>
-              <i>y: {valueY} m</i>
+              <PhysicalValue symbol="y" value={valueY} unit="m" />
             </h5>
             <h5>
-              <i>m: {valueM} kg</i>
+              <PhysicalValue symbol="m" value={valueM} unit="kg" />
             </h5>
             <h5>
-              <i>F: {valueF} N</i>
+              <PhysicalValue symbol="F" value={valueF} unit="N" />
             </h5>
             <h5>
-              <i>a: {valueA} m/s²</i>
+              <PhysicalValue symbol="a" value={valueA} unit="m/s²" />
             </h5>
           </div>
         </div>

@@ -18,7 +18,7 @@ export interface Particule {
   force: number;
   background: string;
 }
-interface LoadDataToEdit {
+export interface LoadDataToEdit {
   id: number;
   oldName: string;
   oldPositionX: number;

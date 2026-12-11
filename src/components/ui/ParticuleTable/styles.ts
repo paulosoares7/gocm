@@ -55,7 +55,7 @@ export const List = styled.div<{ isBackground: string }>`
         right: 0;
         width: 1.5rem;
         height: 1.5rem;
-        border: none;
+        z-index: 10;
         svg {
           width: 1.25rem;
           height: 1.25rem;

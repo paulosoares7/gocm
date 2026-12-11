@@ -1,26 +1,14 @@
 import { useEffect, useState } from "react";
 import { Particule, ParticuleInputProps } from "../types/Types";
+import { loadJSON, saveJSON, STORAGE_KEYS } from "../utils/storage";
 
 export function useActions() {
   const [particules, setParticules] = useState<Particule[]>([]);
   const [insertTimeSimulation, setInsertTimeSimulation] = useState<number>(0);
 
   useEffect(() => {
-    let localStorageParticules = localStorage.getItem("particules") as string;
-    const localStorageParticule =
-      JSON.parse(localStorageParticules) !== null
-        ? JSON.parse(localStorageParticules)
-        : [];
-    setParticules(localStorageParticule);
-
-    let localStorageInputTime = localStorage.getItem(
-      "timeSimulation"
-    ) as string;
-    const localStorageTime =
-      JSON.parse(localStorageInputTime) !== null
-        ? JSON.parse(localStorageInputTime)
-        : [0];
-    setInsertTimeSimulation(localStorageTime);
+    setParticules(loadJSON<Particule[]>(STORAGE_KEYS.PARTICULES, []));
+    setInsertTimeSimulation(loadJSON<number>(STORAGE_KEYS.TIME_SIMULATION, 0));
   }, []);
 
   async function CreateNewParticule(particulesInput: ParticuleInputProps) {
@@ -44,7 +32,7 @@ export function useActions() {
 
     setParticules(uptadeParticules);
 
-    localStorage.setItem("particules", JSON.stringify(uptadeParticules));
+    saveJSON(STORAGE_KEYS.PARTICULES, uptadeParticules);
   }
 
   return {

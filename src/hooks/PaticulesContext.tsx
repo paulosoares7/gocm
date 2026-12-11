@@ -4,6 +4,8 @@ import {
   ParticulesProviderProps,
 } from "../types/Types";
 import { useActions } from "./useActions";
+import { DEFAULT_DT } from "../engine/constants";
+import { isParticuleFormValid, parseParticuleForm } from "../utils/particule";
 
 export function ParticulesProvider({ children }: ParticulesProviderProps) {
   const {
@@ -34,7 +36,7 @@ export function ParticulesProvider({ children }: ParticulesProviderProps) {
   const [forceToEdit, setForceToEdit] = useState("");
   const [massToEdit, setMassToEdit] = useState("");
 
-  const [range, setRange] = useState<number>(0.1);
+  const [range, setRange] = useState<number>(DEFAULT_DT);
   const [showDisplay, setShowDisplay] = useState(false);
 
   function handleShowDisplay() {
@@ -50,29 +52,24 @@ export function ParticulesProvider({ children }: ParticulesProviderProps) {
   function handleEditOldParticule(event: FormEvent) {
     event.preventDefault();
 
-    if (
-      nameParticuleToEdit &&
-      positionXToEdit &&
-      positionYToEdit &&
-      degreesToEdit &&
-      forceToEdit &&
-      massToEdit !== ""
-    ) {
-      const updateParticule = {
-        id: currentParticule.id,
-        nameParticule: nameParticuleToEdit,
-        positionX: Number(positionXToEdit),
-        positionY: Number(positionYToEdit),
-        force: Number(forceToEdit),
-        degrees: Number(degreesToEdit),
-        mass: Number(massToEdit),
-        background: currentParticule.background,
-      };
+    const form = {
+      nameParticule: nameParticuleToEdit,
+      positionX: positionXToEdit,
+      positionY: positionYToEdit,
+      degrees: degreesToEdit,
+      force: forceToEdit,
+      mass: massToEdit,
+    };
+    if (!isParticuleFormValid(form)) return;
 
-      setParticules([...particules, updateParticule]);
-    } else {
-      return;
-    }
+    setParticules([
+      ...particules,
+      {
+        id: currentParticule.id,
+        ...parseParticuleForm(form),
+        background: currentParticule.background,
+      },
+    ]);
     handleCloseNewParticuleModal();
     setIsEdit(false);
   }

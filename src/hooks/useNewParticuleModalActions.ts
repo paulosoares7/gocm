@@ -1,5 +1,10 @@
 import { FormEvent, useContext, useState } from "react";
 import { ParticulesContext } from "../types/Types";
+import {
+  isParticuleFormValid,
+  parseParticuleForm,
+  toParticule,
+} from "../utils/particule";
 
 export function useNewParticuleModalActions() {
   const {
@@ -21,25 +26,10 @@ export function useNewParticuleModalActions() {
   async function handleCreateNewParticule(event: FormEvent) {
     event.preventDefault();
 
-    if (
-      nameParticule &&
-      positionX &&
-      positionY &&
-      degrees &&
-      force &&
-      mass !== ""
-    ) {
-      await CreateNewParticule({
-        nameParticule,
-        positionX: Number(positionX),
-        positionY: Number(positionY),
-        degrees: Number(degrees),
-        force: Number(force),
-        mass: Number(mass),
-      });
-    } else {
-      return;
-    }
+    const form = { nameParticule, positionX, positionY, degrees, force, mass };
+    if (!isParticuleFormValid(form)) return;
+
+    await CreateNewParticule(parseParticuleForm(form));
     handleCloseNewParticuleModal();
     setNameParticule("");
     setPositionX("");
@@ -50,18 +40,7 @@ export function useNewParticuleModalActions() {
   }
 
   function handleCancelEdit() {
-    const updateParticule = {
-      id: currentParticule.id,
-      nameParticule: currentParticule.oldName,
-      positionX: currentParticule.oldPositionX,
-      positionY: currentParticule.oldPositionY,
-      force: currentParticule.oldForce,
-      degrees: currentParticule.oldDegrees,
-      mass: currentParticule.oldMass,
-      background: currentParticule.background,
-    };
-
-    setParticules([...particules, updateParticule]);
+    setParticules([...particules, toParticule(currentParticule)]);
 
     handleCloseNewParticuleModal();
     setIsEdit(false);

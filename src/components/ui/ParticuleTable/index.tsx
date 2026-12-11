@@ -1,12 +1,20 @@
 import { Container, List } from "./styles";
 import { BiEditAlt, BiTrashAlt } from "react-icons/bi";
 import { useParticuleTable } from "../../../hooks/useParticuleTable";
+import { PhysicalValue } from "../PhysicalValue";
 import { useContext } from "react";
 import { ParticulesContext } from "../../../types/Types";
+import { IconButton } from "../IconButton";
 
 export function ParticuleTable() {
   const { particules } = useContext(ParticulesContext);
   const { editParticule, removeParticule } = useParticuleTable();
+
+  const actions = [
+    { label: "Editar", icon: <BiEditAlt />, onClick: editParticule },
+    { label: "Remover", icon: <BiTrashAlt />, onClick: removeParticule },
+  ];
+
   return (
     <Container>
       {particules.map((particule) => (
@@ -21,22 +29,15 @@ export function ParticuleTable() {
                 </th>
                 <th>
                   <div className="buttonContainer">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        editParticule(particule.id);
-                      }}
-                    >
-                      <BiEditAlt />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        removeParticule(particule.id);
-                      }}
-                    >
-                      <BiTrashAlt />
-                    </button>
+                    {actions.map(({ label, icon, onClick }) => (
+                      <IconButton
+                        key={label}
+                        aria-label={label}
+                        onClick={() => onClick(particule.id)}
+                      >
+                        {icon}
+                      </IconButton>
+                    ))}
                   </div>
                 </th>
               </tr>
@@ -44,18 +45,18 @@ export function ParticuleTable() {
             <tbody>
               <tr>
                 <td>
-                  <i>x: {particule.positionX} m</i>
+                  <PhysicalValue symbol="x" value={particule.positionX} unit="m" />
                 </td>
                 <td>
-                  <i>y: {particule.positionY} m</i>
+                  <PhysicalValue symbol="y" value={particule.positionY} unit="m" />
                 </td>
               </tr>
               <tr>
                 <td>
-                  <i>m: {particule.mass} kg</i>
+                  <PhysicalValue symbol="m" value={particule.mass} unit="kg" />
                 </td>
                 <td>
-                  <i>F: {particule.force} N</i>
+                  <PhysicalValue symbol="F" value={particule.force} unit="N" />
                 </td>
               </tr>
             </tbody>

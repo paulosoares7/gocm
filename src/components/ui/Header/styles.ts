@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Container = styled.header`
   background: var(--primary);
-  border-bottom: 1px solid #008b8b;
+  border-bottom: 1px solid var(--blue-dark);
   height: 3.5rem;
 `;
 export const Content = styled.div`
@@ -24,6 +24,12 @@ export const Content = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    button {
+      display: flex;
+      margin: 0 auto;
+      padding: 0;
+    }
 
     svg {
       padding: 0;
@@ -71,20 +77,7 @@ export const Content = styled.div`
         height: 3rem;
         color: var(--blue);
       }
-      &.active::after {
-        content: "";
-        height: 3px;
-        border-radius: 3px 3px 0 0;
-        width: 100%;
-
-        position: absolute;
-        bottom: 1px;
-        left: 0;
-        background: var(--blue);
-      }
-
-      transition: 0.6s;
-
+      &.active::after,
       &:hover::after {
         content: "";
         height: 3px;

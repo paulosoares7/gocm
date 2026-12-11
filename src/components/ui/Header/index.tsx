@@ -11,8 +11,18 @@ import { Container, Content } from "./styles";
 import { useGeneratePDF } from "../../../hooks/useGeneratePDF";
 import { useContext } from "react";
 import { ParticulesContext } from "../../../types/Types";
+import { IconButton } from "../IconButton";
 
 import logoImage from "../../../assets/GO.svg";
+
+const ROUTES = [
+  { to: "/", icon: <AiOutlineDotChart /> },
+  { to: "/secondChart", icon: <AiOutlineLineChart /> },
+  { to: "/progress", icon: <AiOutlineBarChart /> },
+];
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? "active" : "";
 
 export function Header() {
   const { handleOpenNewParticuleModal } = useContext(ParticulesContext);
@@ -23,28 +33,19 @@ export function Header() {
       <Content>
         <img src={logoImage} alt="GO-CM" />
         <nav>
-          <NavLink
-            className={({ isActive }) => (isActive ? "active" : "")}
-            to="/"
-          >
-            <AiOutlineDotChart />
-          </NavLink>
-          <NavLink
-            className={({ isActive }) => (isActive ? "active" : "")}
-            to="/secondChart"
-          >
-            <AiOutlineLineChart />
-          </NavLink>
-          <NavLink
-            className={({ isActive }) => (isActive ? "active" : "")}
-            to="/progress"
-          >
-            <AiOutlineBarChart />
-          </NavLink>
+          {ROUTES.map(({ to, icon }) => (
+            <NavLink key={to} className={navLinkClass} to={to}>
+              {icon}
+            </NavLink>
+          ))}
         </nav>
         <div className="svgBox">
-          <AiFillPlusCircle onClick={handleOpenNewParticuleModal} />
-          <AiFillFilePdf onClick={PDFGenerate} />
+          <IconButton aria-label="Nova partícula" onClick={handleOpenNewParticuleModal}>
+            <AiFillPlusCircle />
+          </IconButton>
+          <IconButton aria-label="Gerar PDF" onClick={PDFGenerate}>
+            <AiFillFilePdf />
+          </IconButton>
         </div>
       </Content>
     </Container>

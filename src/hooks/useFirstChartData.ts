@@ -1,19 +1,18 @@
 import { useContext } from "react";
 import { ParticulesContext } from "../types/Types";
-import { useCMparameters } from "./verlet/useCMparameters";
+import { useSimulation } from "./SimulationContext";
+import { CM_COLOR, CM_RADIUS, PARTICLE_RADIUS } from "../styles/chartTokens";
 
 export function useFirstChartData() {
   const { particules } = useContext(ParticulesContext);
-  const { CM } = useCMparameters();
-
-  const { x, y } = CM.data[0];
+  const { x, y } = useSimulation().centerOfMass;
   const firstChartDataSets = particules.map((particule, i) => ({
     label: particule.nameParticule,
     data: [
       {
         x: Number(particule.positionX),
         y: Number(particule.positionY),
-        r: 12,
+        r: PARTICLE_RADIUS,
       },
     ],
     backgroundColor: particule.background,
@@ -24,10 +23,10 @@ export function useFirstChartData() {
       {
         x: x,
         y: y,
-        r: 10,
+        r: CM_RADIUS,
       },
     ],
-    backgroundColor: "red",
+    backgroundColor: CM_COLOR,
   };
 
   firstChartDataSets.push(cmDataSets);

@@ -1,5 +1,6 @@
 import { darken, lighten } from "polished";
 import styled from "styled-components";
+import { IconButton } from "../IconButton";
 
 export const Content = styled.aside`
   width: 100%;
@@ -23,31 +24,6 @@ export const Content = styled.aside`
       }
     }
   }
-  button {
-    width: 2rem;
-    height: 2rem;
-
-    border: none;
-    padding: 0.25rem 0;
-
-    background: transparent;
-    color: var(--yellow);
-
-    position: absolute;
-    right: 0;
-    top: 7px;
-    z-index: 10;
-
-    transition: 0.4s;
-    &:hover {
-      color: ${darken(0.1, "#EBA417")};
-    }
-
-    svg {
-      width: 1.5rem;
-      height: 1.5rem;
-    }
-  }
   input[type="range"] {
     height: 2.5rem;
 
@@ -63,7 +39,7 @@ export const Content = styled.aside`
   .Parameters-CM {
     position: relative;
 
-    border-bottom: 1px solid #008b8b;
+    border-bottom: 1px solid var(--blue-dark);
 
     margin: 0 auto;
     padding: 0.5rem;
@@ -154,11 +130,6 @@ export const Content = styled.aside`
   }
   @media (max-width: 375px) {
     text-align: center;
-
-    button {
-      width: 2.5rem;
-      height: 2.5rem;
-    }
     .range {
       width: 13rem;
       height: 3.275rem;
@@ -170,6 +141,20 @@ export const Content = styled.aside`
       height: 6rem;
       margin: 2rem auto 0 auto;
     }
+  }
+`;
+export const CloseButton = styled(IconButton)`
+  width: 2rem;
+  height: 2rem;
+
+  position: absolute;
+  right: 0;
+  top: 7px;
+  z-index: 10;
+
+  @media (max-width: 375px) {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 `;
 export const InputsContainer = styled.form`

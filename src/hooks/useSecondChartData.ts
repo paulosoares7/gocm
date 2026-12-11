@@ -1,7 +1,7 @@
-import { useVelocityVerlet } from "./verlet/useVelocityVerlet";
+import { useSimulation } from "./SimulationContext";
 
 export function useSecondChartData() {
-  const { newData } = useVelocityVerlet();
+  const { newData } = useSimulation().simulation;
 
   const secondChartData = {
     datasets: [

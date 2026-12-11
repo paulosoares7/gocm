@@ -1,4 +1,4 @@
-import { transparentize } from "polished";
+import { darken, transparentize } from "polished";
 import styled, { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
@@ -9,6 +9,7 @@ export const GlobalStyle = createGlobalStyle`
     --secundary: #30323D;
     --title: #E1E1E6;
     --yellow: #EBA417;
+    --yellow-dark: ${darken(0.1, "#EBA417")};
     --blue: #61DAFB;
     --blue-dark: #008B8B;
     --green: #04D361;
@@ -120,25 +121,9 @@ export const GlobalStyle = createGlobalStyle`
       padding: 1.125rem;
     }
   }
-  .react-modal-overlay-aside {
-    background: rgba(0,0,0,0.5);
-    max-width: 1920px;
-    max-height:768px;
-    
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content:left;
-    
-    @media (max-width: 768px) {
-      
-      max-height:1024px;
-    }
+  /* Modificador do overlay base: painel lateral alinhado a esquerda */
+  .react-modal-overlay--aside {
+    justify-content: left;
   }
   .react-modal-content-aside {
     width: 16rem;

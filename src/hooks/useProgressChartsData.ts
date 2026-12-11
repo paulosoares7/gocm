@@ -1,28 +1,14 @@
-import { useVelocityVerlet } from "./verlet/useVelocityVerlet";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
+import { useSimulation } from "./SimulationContext";
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
+const LINE_COLOR = "rgb(75, 192, 192)";
 
-  Title,
-  Tooltip,
-  Legend
-);
+function lineDataset(label: string, data: number[], tension = 0.1) {
+  return { label, data, borderColor: LINE_COLOR, tension };
+}
 
 export function useProgressChartsData() {
-  const { t, r, velocityV, accelerationA, kineticEnergy } = useVelocityVerlet();
+  const { t, r, velocityV, accelerationA, kineticEnergy } =
+    useSimulation().simulation;
 
   const EMChartData = {
     labels: t,
@@ -30,7 +16,6 @@ export function useProgressChartsData() {
       {
         label: "Cinética",
         data: kineticEnergy,
-
         backgroundColor: ["rgba(153, 102, 255, 1)"],
       },
     ],
@@ -38,39 +23,18 @@ export function useProgressChartsData() {
 
   const positionChartData = {
     labels: t,
-
-    datasets: [
-      {
-        label: "Posição x Tempo",
-        data: r,
-        borderColor: "rgb(75, 192, 192)",
-        tension: 0.1,
-      },
-    ],
+    datasets: [lineDataset("Posição x Tempo", r)],
   };
+
   const velocityChartData = {
     labels: t,
-
-    datasets: [
-      {
-        label: "Velocidade x Tempo",
-        data: velocityV,
-        borderColor: "rgb(75, 192, 192)",
-        tension: 0.1,
-      },
-    ],
+    datasets: [lineDataset("Velocidade x Tempo", velocityV)],
   };
+
   const acelerationChartData = {
     labels: t,
-
     datasets: [
-      {
-        label: "Aceleração x tempo",
-        data: accelerationA,
-        fill: false,
-        borderColor: "rgb(75, 192, 192)",
-        tension: 0.4,
-      },
+      { ...lineDataset("Aceleração x tempo", accelerationA, 0.4), fill: false },
     ],
   };
 

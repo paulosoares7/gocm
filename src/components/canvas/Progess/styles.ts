@@ -19,26 +19,3 @@ export const Container = styled.div`
     gap: 0.25rem;
   }
 `;
-export const Content = styled.div`
-  padding: 1rem;
-  margin: 0 auto;
-  border: 1px solid var(--blue-dark);
-  background: var(--primary);
-
-  border-radius: 15px;
-
-  height: 19.25rem;
-  width: 33rem;
-
-  @media (max-width: 768px) {
-    height: 31rem;
-    width: 45rem;
-  }
-  @media (max-width: 375px) {
-    height: 25rem;
-    width: 25rem;
-  }
-  @media (max-width: 360px) {
-    width: 24rem;
-  }
-`;

@@ -1,5 +1,7 @@
 import { useContext } from "react";
 import { ParticulesContext } from "../types/Types";
+import { fromParticule } from "../utils/particule";
+import { saveJSON, STORAGE_KEYS } from "../utils/storage";
 
 export function useParticuleTable() {
   const {
@@ -23,21 +25,12 @@ export function useParticuleTable() {
     );
 
     setParticules(removeParticule);
-    localStorage.setItem("particules", JSON.stringify(removeParticule));
+    saveJSON(STORAGE_KEYS.PARTICULES, removeParticule);
   }
   function editParticule(id: number) {
     const particuleToEdit = particules.find((particule) => particule.id === id);
 
-    const loadDataToEdit = {
-      id: Number(particuleToEdit?.id),
-      oldName: particuleToEdit?.nameParticule as string,
-      oldPositionX: Number(particuleToEdit?.positionX),
-      oldPositionY: Number(particuleToEdit?.positionY),
-      oldForce: Number(particuleToEdit?.force),
-      oldDegrees: Number(particuleToEdit?.degrees),
-      oldMass: Number(particuleToEdit?.mass),
-      background: String(particuleToEdit?.background),
-    };
+    const loadDataToEdit = fromParticule(particuleToEdit);
 
     setNameParticuleToEdit(loadDataToEdit.oldName);
     setPositionXToEdit(`${loadDataToEdit.oldPositionX}`);

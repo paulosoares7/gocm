@@ -4,6 +4,7 @@ import Modal from "react-modal";
 import { Dashboard } from "./components/ui/Dasboard";
 import { Header } from "./components/ui/Header";
 import { ParticulesProvider } from "./hooks/PaticulesContext";
+import { SimulationProvider } from "./hooks/SimulationContext";
 
 import { GlobalStyle } from "./styles/global";
 import { NewPartículeModal } from "./components/ui/NewParticuleModal";
@@ -14,13 +15,15 @@ Modal.setAppElement("#root");
 function App() {
   return (
     <ParticulesProvider>
-      <Router>
-        <Header />
-        <Dashboard />
-        <NewPartículeModal />
-        <AsideModal />
-        <GlobalStyle />
-      </Router>
+      <SimulationProvider>
+        <Router>
+          <Header />
+          <Dashboard />
+          <NewPartículeModal />
+          <AsideModal />
+          <GlobalStyle />
+        </Router>
+      </SimulationProvider>
     </ParticulesProvider>
   );
 }
