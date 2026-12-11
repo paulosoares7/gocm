@@ -1,14 +1,22 @@
 import { useSimulation } from "./SimulationContext";
+import { useTheme } from "./ThemeContext";
+import { physicsColors, withAlpha } from "../styles/chartTokens";
 
 export function useSecondChartData() {
   const { newData } = useSimulation().simulation;
+  const trajectory = physicsColors(useTheme().palette).trajectory;
 
   const secondChartData = {
     datasets: [
       {
         label: "Movimento do Centro de Massa",
         data: newData,
-        backgroundColor: "#04D361",
+        backgroundColor: withAlpha(trajectory, 0.8),
+        borderColor: trajectory,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+        showLine: true,
+        borderWidth: 1.5,
       },
     ],
   };

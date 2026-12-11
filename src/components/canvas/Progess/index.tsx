@@ -1,17 +1,12 @@
 import { Bar, Line } from "react-chartjs-2";
 
-import {
-  acelerationChartOptions,
-  EMChartOptions,
-  positionChartOptions,
-  velocityChartOptions,
-} from "../ChartsConfig";
 
 import { Container } from "./styles";
 import { useProgressChartsData } from "../../../hooks/useProgressChartsData";
+import { useChartOptions } from "../../../hooks/useChartOptions";
 import { ChartCard } from "../../ui/ChartCard";
 
-import { ChartContainer, ChartContent } from "../../../styles/global";
+import { ChartContainer, ChartContent } from "../../../styles/chartLayout";
 
 export function Progress() {
   const {
@@ -20,6 +15,12 @@ export function Progress() {
     velocityChartData,
     acelerationChartData,
   } = useProgressChartsData();
+  const {
+    EMChartOptions,
+    positionChartOptions,
+    velocityChartOptions,
+    acelerationChartOptions,
+  } = useChartOptions();
 
   const charts = [
     {

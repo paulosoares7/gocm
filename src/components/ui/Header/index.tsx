@@ -12,6 +12,7 @@ import { useGeneratePDF } from "../../../hooks/useGeneratePDF";
 import { useContext } from "react";
 import { ParticulesContext } from "../../../types/Types";
 import { IconButton } from "../IconButton";
+import { ThemeToggle } from "../ThemeToggle";
 
 import logoImage from "../../../assets/GO.svg";
 
@@ -39,13 +40,16 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="svgBox">
-          <IconButton aria-label="Nova partícula" onClick={handleOpenNewParticuleModal}>
-            <AiFillPlusCircle />
-          </IconButton>
-          <IconButton aria-label="Gerar PDF" onClick={PDFGenerate}>
-            <AiFillFilePdf />
-          </IconButton>
+        <div className="actions">
+          <ThemeToggle />
+          <div className="svgBox">
+            <IconButton aria-label="Nova partícula" onClick={handleOpenNewParticuleModal}>
+              <AiFillPlusCircle />
+            </IconButton>
+            <IconButton aria-label="Gerar PDF" onClick={PDFGenerate}>
+              <AiFillFilePdf />
+            </IconButton>
+          </div>
         </div>
       </Content>
     </Container>

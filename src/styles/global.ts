@@ -1,117 +1,120 @@
-import { darken, transparentize } from "polished";
-import styled, { createGlobalStyle } from "styled-components";
+import { createGlobalStyle } from "styled-components";
+import { motion, palettes, paletteToCssVars } from "./theme";
+import { enterAnimation, panel } from "./mixins";
+import { utilityClasses } from "./utilities";
 
 export const GlobalStyle = createGlobalStyle`
-
+  /* Claro e o tema padrao; o escuro e ativado por data-theme (ThemeContext). */
   :root {
-    --background: #444444;
-    --primary: #000000;
-    --secundary: #30323D;
-    --title: #E1E1E6;
-    --yellow: #EBA417;
-    --yellow-dark: ${darken(0.1, "#EBA417")};
-    --blue: #61DAFB;
-    --blue-dark: #008B8B;
-    --green: #04D361;
+    ${paletteToCssVars(palettes.light)}
+    --transition-base: ${motion.transition};
+
+    color-scheme: light;
   }
-  
+
+  :root[data-theme="dark"] {
+    ${paletteToCssVars(palettes.dark)}
+
+    color-scheme: dark;
+  }
+
   * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box
-
+    box-sizing: border-box;
   }
 
-  body {  
-      background:  var(--background);
-      -webkit-font-smoothing: antialiased;
-      max-width: 1920px;
-      margin: 0 auto;
-    }
-
   html {
-    @media(max-width: 1080px){
-      font-size: 93.75%;
-    }
-    @media(max-width: 1080px){
+    @media (max-width: 1080px) {
       font-size: 87.5%;
     }
   }
 
-  h1 {
-    color: var(--title);
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    max-width: 1920px;
+    margin: 0 auto;
+    transition: background-color ${motion.duration} ${motion.easing},
+      color ${motion.duration} ${motion.easing};
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-text-primary);
   }
 
   button {
-    cursor: pointer
+    cursor: pointer;
+    font: inherit;
   }
 
   [disabled] {
     opacity: 0.6;
-    cursor: not-allowed
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.35);
   }
 
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
-    background: var(--blue-dark);
+    background: var(--color-background);
   }
-  ::-webkit-scrollbar-track {
-    background: var(--blue-dark);
-  }
-  ::-webkit-scrollbar-track-piece {
-    background: ${transparentize(0.1, "#30323D")};
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--color-background);
   }
   ::-webkit-scrollbar-thumb {
-      background: var(--blue-dark);
-      border-radius: 5px;
+    background: var(--color-border);
+    border-radius: 5px;
+    transition: var(--transition-base);
   }
-  ::-webkit-scrollbar-corner {
-      background: var(--blue-dark);
-      border-radius: 5px;
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
   }
- 
+
   input[type=number]::-webkit-inner-spin-button,
   input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
-   
   }
 
+  ${utilityClasses}
+
+  /* ---------- react-modal ---------- */
   .react-modal-overlay {
-    background: rgba(0,0,0,0.5);
+    background: var(--color-overlay);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     max-width: 1920px;
     max-height: 768px;
     margin: 0 auto;
 
     position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    
+    inset: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     @media (max-width: 768px) {
-      
-      max-height:1024px;
+      max-height: 1024px;
     }
-
   }
-  
+
   .react-modal-content {
+    ${panel}
+    ${enterAnimation}
     width: 27rem;
     max-width: 576px;
-    background: var(--blue-dark);
-    
     padding: 2rem;
     position: relative;
-    border-radius: 0.24rem;
-    
+    outline: none;
+
     @media (max-width: 768px) {
-      
       margin-bottom: 25%;
     }
     @media (max-width: 375px) {
@@ -121,96 +124,30 @@ export const GlobalStyle = createGlobalStyle`
       padding: 1.125rem;
     }
   }
+
   /* Modificador do overlay base: painel lateral alinhado a esquerda */
   .react-modal-overlay--aside {
     justify-content: left;
   }
   .react-modal-content-aside {
+    ${enterAnimation}
     width: 16rem;
     height: calc(100vh - 3.5rem);
-    max-height: 768px;  
-    
+    max-height: 768px;
     padding: 0;
     position: relative;
-    
     top: 28px;
     bottom: 0;
-    
+    outline: none;
+
     @media (max-width: 768px) {
-      
       height: calc(100vh - 42px);
-      max-height:1024px;
+      max-height: 1024px;
     }
     @media (max-width: 375px) {
-      
       height: 100%;
       width: 100%;
       top: 0;
     }
-
-  }
-`;
-// global styles of charts
-export const ChartContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0.25rem;
-
-  h1 {
-    font-size: 30px;
-    margin-left: 2.5rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 0.25rem 0.25rem 1rem 0.25rem;
-  }
-  @media (max-width: 375px) {
-    padding: 0;
-
-    h1 {
-      text-align: center;
-      margin-left: 0;
-    }
-  }
-`;
-export const ChartContent = styled.div`
-  width: 100%;
-
-  height: calc(100% - 0.5rem);
-
-  padding: 1.25rem 0;
-  margin: 0 auto;
-  border-top: 1px solid var(--blue);
-
-  overflow-y: auto;
-
-  @media (max-width: 768px) {
-    height: calc(100% - 2.5rem);
-  }
-  @media (max-width: 375px) {
-    padding: 1.25rem 0.25rem;
-    margin: 0 auto;
-  }
-`;
-export const ResponsiveContent = styled.div`
-  height: 100%;
-
-  padding: 0.75rem;
-  margin: 0 auto;
-
-  border: 1px solid var(--blue-dark);
-  border-radius: 15px;
-
-  background: var(--primary);
-
-  @media (max-width: 768px) {
-    height: 90%;
-  }
-  @media (max-width: 414px) {
-    height: 80%;
   }
 `;

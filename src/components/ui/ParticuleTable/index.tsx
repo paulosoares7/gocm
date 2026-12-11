@@ -11,8 +11,8 @@ export function ParticuleTable() {
   const { editParticule, removeParticule } = useParticuleTable();
 
   const actions = [
-    { label: "Editar", icon: <BiEditAlt />, onClick: editParticule },
-    { label: "Remover", icon: <BiTrashAlt />, onClick: removeParticule },
+    { label: "Editar", icon: <BiEditAlt />, onClick: editParticule, variant: "ghost" as const },
+    { label: "Remover", icon: <BiTrashAlt />, onClick: removeParticule, variant: "danger" as const },
   ];
 
   return (
@@ -29,10 +29,11 @@ export function ParticuleTable() {
                 </th>
                 <th>
                   <div className="buttonContainer">
-                    {actions.map(({ label, icon, onClick }) => (
+                    {actions.map(({ label, icon, onClick, variant }) => (
                       <IconButton
                         key={label}
                         aria-label={label}
+                        variant={variant}
                         onClick={() => onClick(particule.id)}
                       >
                         {icon}

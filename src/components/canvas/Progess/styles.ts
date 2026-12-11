@@ -11,7 +11,7 @@ export const Container = styled.div`
     font-size: 0.75rem;
     font-weight: 400;
     margin-left: 1rem;
-    color: var(--blue);
+    color: var(--color-text-secondary);
   }
   @media (max-width: 860px) {
     display: grid;

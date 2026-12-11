@@ -1,11 +1,13 @@
 import { Bubble } from "react-chartjs-2";
 
-import { firstChartOptions } from "../ChartsConfig";
+import { useChartOptions } from "../../../hooks/useChartOptions";
 import { useFirstChartData } from "../../../hooks/useFirstChartData";
 import { ChartPanel } from "../../ui/ChartPanel";
 
 export function FirstChart() {
   const { firstChartData } = useFirstChartData();
+
+  const { firstChartOptions } = useChartOptions();
 
   return (
     <ChartPanel title="Posição do CM">

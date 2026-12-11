@@ -1,77 +1,64 @@
-import { darken } from "polished";
 import styled from "styled-components";
+import {
+  buttonPrimary,
+  buttonSecondary,
+  inputField,
+} from "../../../styles/mixins";
+import { cssVar } from "../../../styles/theme";
 
 export const Container = styled.form`
-
   h2 {
-    color: var(--title);
+    color: ${cssVar.textPrimary};
     font-size: 1.5rem;
+    font-weight: 600;
     margin-bottom: 1rem;
   }
 
   input {
+    ${inputField}
     width: 100%;
-    padding: 0 1.5rem;
     height: 3rem;
-
-    border-radius: 0.25rem;
-
-    border: 1px solid #d7d7d7;
-    background: var(--secundary);
-    color: var(--title);
-
-    &::placeholder {
-      color: var(--title)
-    }
+    padding: 0 1.5rem;
 
     & + input {
       margin-top: 0.5rem;
     }
   }
 
-  
-  .buttonBox{
+  .buttonBox {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
+    gap: 0.75rem;
     margin-top: 1rem;
-    button {
-    
-    width: 11rem;
-    padding: 0;
-    height: 3.135rem;
-    background: var(--yellow);
 
-    color: #fff;
-    border-radius: 0.25rem;
-    border: 0;
-    font-size: 1rem;
-    
-    
-    transition: 0.4s;
-    
-    &:hover{
-      background: ${darken(0.1, '#EBA417')}
+    button {
+      flex: 1;
+      height: 3.125rem;
+      font-size: 1rem;
     }
-    
-    & + button {
-      background: red;
-      &:hover {
-        background: ${darken(0.1, 'red')}
-      }
+    button[type="submit"] {
+      ${buttonPrimary}
+    }
+    button[type="button"] {
+      ${buttonSecondary}
+    }
+    h5 {
+      font-size: 1rem;
+      font-weight: 600;
     }
   }
-  }
-  @media (max-width: 375px){
-    .buttonBox{
+
+  @media (max-width: 375px) {
+    .buttonBox {
       flex-direction: column;
+      gap: 0.5rem;
       margin-top: 0.5rem;
-        button{
+
+      button {
         width: 100%;
         height: 3.5rem;
-        margin: 0.25rem auto;
       }
     }
   }
-`
+`;

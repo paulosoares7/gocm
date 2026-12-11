@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Particule, ParticuleInputProps } from "../types/Types";
 import { loadJSON, saveJSON, STORAGE_KEYS } from "../utils/storage";
+import { pickParticleColor } from "../styles/chartTokens";
 
 export function useActions() {
   const [particules, setParticules] = useState<Particule[]>([]);
@@ -12,19 +13,11 @@ export function useActions() {
   }, []);
 
   async function CreateNewParticule(particulesInput: ParticuleInputProps) {
-    const randomColor = () => {
-      const gerationColor =
-        "#" +
-        Math.floor(Math.random() * 0x1000000)
-          .toString(16)
-          .padStart(6, "0");
-      return gerationColor;
-    };
     const idGenerate = Math.random();
 
     const particule = {
       ...particulesInput,
-      background: randomColor(),
+      background: pickParticleColor(),
       id: idGenerate,
     };
 
